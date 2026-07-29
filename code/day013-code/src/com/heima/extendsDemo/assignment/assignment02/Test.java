@@ -13,6 +13,12 @@ package com.heima.extendsDemo.assignment.assignment02;
  */
 public class Test {
     static void main(String[] args) {
+        Student student = new Student(18, "小王", "01");
+        student.checkSchedule();
+        student.fillForm();
 
+        Teacher teacher = new Teacher(27, "小王", "01");
+        teacher.checkSchedule();
+        teacher.publishForm();
     }
 }
