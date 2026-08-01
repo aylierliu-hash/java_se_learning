@@ -5037,6 +5037,8 @@ Java是静态语言，也就是是类型检查发生在编译期的语言
 
 ![没有虚表的方法调用图示](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260730203202130.png)
 
+<a id="向上转型没法调用子类特有的成员"></a>
+
 p.s.仔细想想，如果编译器读不到子类重写的方法被虚表解决了，但是根据以上说明，子类中特有的变量和成员方法还是读不到，这怎么解决呢？答案是没有解决，如果在这种基类引用指向子类对象的情况下，就是没法调用子类特有的成员变量和成员方法，如果调用就报错
 
 ![没法调用子类特有的成员](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260730204514859.png)
@@ -5738,9 +5740,149 @@ class OrderService {
 
 好这里其实是一个不准确的表述，多态理论上只发生在方法上，但是这里放在一起讲了
 
+在调用成员时：
+
+- 变量调用：编译看左边，运行看左边
+- 方法调用：编译看左边，运行看右边
+
+其中的左边表示引用的声明类型，例如下面中的`Animal`
+
+右边是指对象的实际类型，例如下面的`Dog`
+
+```java
+Animal dog = new Dog();
+```
+
+而所谓“编译看”什么，指的是“**编译检查**”就是说通过编译器的条件，
+
+比如如果dog并不继承animal，则方法和变量调用都会报错
+
+![变量编译看左边](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260801180813575.png)
+
+![方法编译同样看左边](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260801181022852.png)
+
+而所谓“运行看”，指的是“运行时赋值”也就是实际使用的是基类的“值”还是子类的“值”；（此处用“值”来指泛指变量或方法的实际细节，而不是平时说的例如返回值取值之类的具体值）
+
+其中**变量没有多态**，即使子类中重新定义了重名的变量赋了不同的值，调用时还是会用基类的“值”，这个叫“**字段隐藏**”
+
+![变量“值”还看左边](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260801181643517.png)
+
+但是方法是有多态的，所以基类的方法会被子类的重写方法覆盖掉
+
+![方法“值”看右边](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260801181845388.png)
+
+p.s.这里补充说明一下，编译检查的时候是先看左边的类型，左边的类型也就是基类中没有的话再去看看基类的基类有没有
+
+### 多态的优缺点
+
+#### 优点
+
+1.多态中右边的对象可以实现解耦合，便于维护扩展
+
+```
+
+```
+
+2.定义方法时，使用一个基类作为参数，则这个参数可以接收这个基类的所有子类，便于拓展维护
+
+![append方法可以传入任意对象](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260801183742454.png)
+
+#### 缺点
+
+向上转型的情况下，没法调用子类对象的特有方法（及方法）
+
+[之前在讲虚方法中有提及](#向上转型没法调用子类特有的成员)
+
+那么该怎么在向上转型的情况下，调用子类的特有的成员呢？
+
+答：用向下转型除掉向上转型的情况
+
+向下转型
+
+```java
+package com.itheima.polymorphismDemo.polymorphismDemo2;
+
+class Parent {
+    String name = "父类值";
+}
+
+class Child extends Parent {
+    String name = "子类值"; // 隐藏了父类字段
+}
+
+public class Test {
+    public static void main(String[] args) {
+        // 1. 向上转型（字段隐藏发生）
+        Parent p = new Child();
+
+        // ❌ 直接拿不到子类的值
+        System.out.println(p.name); // 输出：父类值
+
+        // 2. ✅ 必须强制转型为子类引用
+        Child c = (Child) p;
+        System.out.println(c.name); // 输出：子类值（成功拿到！）
+    }
+}
+```
+
+##### 使用向下转型的注意点
+
+要先判断被向上转型的对象实例是不是要被转型的类型
+
+![向下转型记得类型检查](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260801224023422.png)
+
+##### 向下转型的新特性
+
+JDK14之后出现的，简化了向下转型中条件判断和强制转型的步骤
+
+刚刚例子中的
+
+```java
+        if(dog instanceof Dog){
+            Dog dog1 = (Dog)dog;
+            System.out.println(dog1.name);
+        }
+```
+
+可以被替换为
+
+```java
+		if(dog instanceof Dog d){
+            System.out.println(d.name);
+        }
+```
+
+#### 总结：向上转型和向下转型——引用数据类型的类型转换方式
+
+向上转型时安全的，可以手动也可以自动实现
+
+向下转型是相对危险的，只能手动实现
 
 
 
+另外需要说明的是，类型转换并没有改变堆中对象的类型，改变的只是栈中引用“看待”这个对象的方式，改变了“可见范围”
 
+### 多态的练习
 
+没啥问题
+
+## 包
+
+理解为文件夹，用来管理不同功能的Java文件
+
+### 包名
+
+包的名字规则：公司域名反写+包的作用，需要全英语小写，见面知意，例如以下的多态的练习包
+
+```java
+package com.itheima.polymorphismDemo.test;
+```
+
+所以，一个类的真正名字可以理解为：包名+类名，例如下面的练习包中的狗狗类
+
+```java
+package com.itheima.polymorphismDemo.test.Dog
+```
+
+### 使用其他类的规则
 
