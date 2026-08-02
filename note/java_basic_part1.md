@@ -4860,6 +4860,8 @@ public class Empty {
 
 ##### 补充4：关于导包
 
+<a id="导包的原理"></a>
+
 导包实际上是一个 **“缩写替换规则”**，在`import java.util.ArrayList`之后，相当于告诉编译器：“你在代码里写 `ArrayList` 的时候，帮我自动补全成`java.util.ArrayList`”。
 
 而在编译之后的`.class`字节码文件中，所有类名都已经变成了全限定名（`java/util/ArrayList`），**`.class` 字节码文件里根本不存在 `import` 这个指令**
@@ -5885,4 +5887,347 @@ package com.itheima.polymorphismDemo.test.Dog
 ```
 
 ### 使用其他类的规则
+
+> 这里是指同一个模块下其他类的使用方法
+
+比较原始的方式就是写全名
+
+```java
+package com.itheima.packageDemo;
+
+
+public class PackageDemo1 {
+    public static void main(String[] args) {
+        com.itheima.polymorphismDemo.test.Dog dog = 
+                new com.itheima.polymorphismDemo.test.Dog();
+    }
+}
+```
+
+显然不方便，所以使用导包
+
+```java
+package com.itheima.packageDemo;
+
+import com.itheima.polymorphismDemo.test.Dog;
+
+public class PackageDemo1 {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+    }
+}
+```
+
+用`import`导包，有些类需要导包，有些则不用
+
+- 不需要导包的类
+  - 同一个包内的类
+  - `java.lang`包中的类
+- 需要导包的类
+  - 除了以上两种情况都要导包
+
+导包的效果实际上就是，通过`import`确定全名，在字节码文件中就会全部替换为全名
+
+[点击回顾导包的原理](#导包的原理)
+
+所以，如果一个模块下有两个不同包的同名类，要在别的类中同时调用这两，不能同时`import`，建议两者都使用全名
+
+> Java没有给类起别名的功能，这是出于编译效率的考虑
+
+### 跨模块的使用类的规则
+
+同项目不同模块之间访问类，相当于引用外部JAR包
+
+------
+
+JAR（Java ARchive）是一种物理文件格式，本质上是一个基于 ZIP 压缩格式的归档文件。
+
+- **它装了什么**：它把编译好的 `.class` 字节码文件、资源文件（如配置文件、图片）以及元数据（`META-INF` 文件夹下的 `MANIFEST.MF`）打包在一起。
+- **它的特点**：
+  - 它是“死的”（静态的），存放在磁盘上，是**软件分发和部署的物理单位**。
+  - JVM 可以**直接加载** JAR 包里的 `.class` 文件来运行程序。
+  - **特别说明（Java 9+）**：如果在 JAR 包的根目录下包含了 `module-info.class` 文件，那么它被称为 **“模块化 JAR”**；否则，它只是一个传统意义上的 **“普通 JAR”**。
+
+------
+
+模块的意思在中文中重载严重，要结合上下文理解
+
+1. 官方上，模块指的是容器，必须包含一个 `module-info.java` 文件（编译后为 `module-info.class`）。
+2. 更常见的意思指，在使用Maven / Gradle 构建工具（或 IDEA 项目结构）时，一个**构建单元（Build Unit）**，通常对应一个 `pom.xml`（Maven）或 `build.gradle`（Gradle）文件。
+   1. 它是**源码管理（物理上存放 `.java` 文件）**和**构建产物输出（生成 JAR）**的逻辑边界。
+
+------
+
+导入一个外部的JAR包
+
+现代标准做法是通过构建工具引入（Maven / Gradle）
+
+**在 `pom.xml`（Maven）中添加依赖：**
+
+```xml
+<dependency>
+    <groupId>com.google.guava</groupId>
+    <artifactId>guava</artifactId>
+    <version>33.2.0-jre</version>
+</dependency>
+```
+
+
+
+- **工作原理**：IDE（IDEA）会自动从中央仓库（Maven Central）下载该 JAR 包到本地仓库（`~/.m2/repository`），并自动将其添加到项目的编译和运行类路径中。
+- **优点**：版本管理清晰、依赖传递（自动引入该 JAR 依赖的其他 JAR）、一键刷新即可生效。
+
+
+
+## `final`关键字
+
+`final`表示最终的，不可变的
+
+### `final`修饰
+
+#### 方法：变成最终方法，不能被重写
+
+![不能被重写](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802155359403.png)
+
+对于一个不想被修改的通用规则一般就这么用，比如`Object`的`getClass()`方法
+
+![`Object`的`getClass()`方法](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802155946666.png)
+
+#### 类：最终类，不能被继承
+
+![image-20260802160053877](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802160053877.png)
+
+例如`String`
+
+![image-20260802160208509](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802160208509.png)
+
+#### 变量：常量，只能被赋值一次
+
+![只能赋值一次](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802160243700.png)
+
+而且在使用前必须赋值，因为JVM不会为常量赋默认值
+
+![使用前必须赋值](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802160505692.png)
+
+可以用于不可变的量，比如圆周率等
+
+![image-20260802160747855](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802160747855.png)
+
+##### 常量的注意事项
+
+一般开发中，常量通常作为配置信息，方便维护，提高可读性
+
+常量命名规范：
+
+- 单个单词：全部的大写
+
+- 多个单词：全部大写，单词之间用下划线隔开
+
+  > 所以变量不推荐使用下划线命名
+
+注意：
+
+- 如果修饰基本类型，则存储的数据值不能变
+- 如果修饰引用类型，则存储的地址值不能变，但是对象内部是能变的
+
+![修饰引用数据类型](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802161655637.png)
+
+那么问题来了，String虽然是final修饰的，那为啥String的内容也是不可变的呢？
+
+答：其值不仅是final的还是private的
+
+#### 小练习
+
+用`final`修改学生管理系统，提高代码可读性
+
+这里使用常量字符串替换了原先的值为数字的字符串，
+
+```java
+ switch (choice) {
+                case ADD_Student -> addStudent(list);
+                case DELETE_Student -> deleteStudent(list);
+                case SET_Student -> setStudent(list);
+                case GET_Student -> getStudent(list);
+                case QUIT ->{
+                    System.out.println("退出系统");
+                    break loop;
+//                    System.exit(0);//停止虚拟机
+                }
+                default ->System.out.println("输入有误，请重新输入");
+            }
+```
+
+全部代码如下
+
+```java
+package com.itheima.finalDemo3.studentSystem;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class StudentSystem {
+    private static final String ADD_Student = "1";
+    private static final String DELETE_Student = "2";
+    private static final String SET_Student = "3";
+    private static final String GET_Student = "4";
+    private static final String QUIT = "5";
+    static void startStudentSystem() {
+        ArrayList<Student> list = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+        // 选择这里建议使用String类型接收用户输入，因为用户输入的可能是数字也可能是字母，甚至其他符号空格
+        //使用int的话直接报错
+        String choice = "";
+        loop:
+        while (!choice.equals("5")) {
+            System.out.println("-------------欢迎来到黑马学生管理系统----------------");
+            System.out.println("1：添加学生");
+            System.out.println("2：删除学生");
+            System.out.println("3：修改学生");
+            System.out.println("4：查询学生");
+            System.out.println("5：退出");
+            System.out.println("请输入您的选择:");
+            choice = sc.next();
+
+            switch (choice) {
+                case ADD_Student -> addStudent(list);
+                case DELETE_Student -> deleteStudent(list);
+                case SET_Student -> setStudent(list);
+                case GET_Student -> getStudent(list);
+                case QUIT ->{
+                    System.out.println("退出系统");
+                    break loop;
+//                    System.exit(0);//停止虚拟机
+                }
+                default ->System.out.println("输入有误，请重新输入");
+            }
+        }
+    }
+    ...
+```
+
+
+
+## 访问权限修饰符
+
+### 权限修饰符的概念
+
+用来控制一个成员内被访问的范围
+
+| 修饰符                        | 同类 | 同包 | 子类（不同包） | 全局（任意类） | 适用场景                                               |
+| :---------------------------- | :--- | :--- | :------------- | :------------- | :----------------------------------------------------- |
+| **`private`**                 | ✅    | ❌    | ❌              | ❌              | 核心内部实现细节，对外完全隐藏。                       |
+| **`package-private`（不写）** | ✅    | ✅    | ❌              | ❌              | **包级协作**。仅同一个包下的类可互相调用。             |
+| **`protected`**               | ✅    | ✅    | ✅              | ❌              | **继承专用**。既允许同包使用，也允许不同包的子类重写。 |
+| **`public`**                  | ✅    | ✅    | ✅              | ✅              | 对外暴露的 API 接口或工具常量。                        |
+
+![private](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802232501861.png)
+
+![package-private](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802232307071.png)
+
+![protected](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802232020065.png)
+
+![public](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802232643992.png)
+
+### 权限修饰符的应用
+
+不过实际开发中一般只用`private`和`public`
+
+一般来说：成员变量私有，方法公开（如果方法中有部分方法是抽取其他方法中的共性代码，则一般私有）
+
+> 所谓共性代码理解为之前所说的规则，常用且不变
+
+## 代码块
+
+### 局部代码块
+
+{}
+
+![局部代码块](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802233958086.png)
+
+### 构造代码块
+
+new!
+
+一个类中，写在成员变量位置的代码块，执行时优于构造方法执行
+
+因此，可以把**构造方法的共性代码抽取出来方入其中**
+
+![构造代码块先于构造方法执行](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802234723801.png)
+
+不过现在也被淘汰了，灵活性很差，必定执行
+
+欸，那如果需要以上的效果又
+
+该怎么实现呢？
+
+答：依旧方法抽取
+
+1. 要么设置一个完全的新方法，两个构造方法都调用
+
+   ```java
+   public class Student1 {
+       private String name;
+       private int age;
+   
+       public void printConstructor() {
+           System.out.println("Student类构造方法执行");
+       }
+       public Student1() {
+           printConstructor();
+       }
+   
+       public Student1(String name, int age) {
+           printConstructor();
+           this.name = name;
+           this.age = age;
+       }
+       ...
+   ```
+
+   ![image-20260802235413276](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802235413276.png)
+
+2. 要么写在其中一个构造方法中，由另一个构造方法调用
+
+   ```java
+   public class Student2 {
+       private String name;
+       private int age;
+   
+       public Student2() {
+           this(null, 0)
+       }
+   
+       public Student2(String name, int age) {
+           System.out.println("Student类有参构造方法执行");
+           this.name = name;
+           this.age = age;
+       }
+       ...
+   ```
+
+   ![image-20260802235643039](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260802235643039.png)
+
+### 静态代码块
+
+静态代码块是加上了`static`的构造代码块
+
+但是它**只执行一次**，随着类的加载而执行；不像构造代码块一样，调用一次构造方法执行一次
+
+![image-20260803000309083](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260803000309083.png)
+
+应用于类加载时做一些数据初始化的时候使用
+
+例如修改之前的学生guan'li
+
+![静态代码块初始化数据](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260803001043942.png)
+
+![数据初始化成功](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260803001348732.png)
+
+不过卸载方法中也可以实现相同效果
+
+但是这样在方法中可能被反复调用
+
+# Day15-面向对象进阶（抽象类&接口&内部类）
+
+## 抽象类
 
