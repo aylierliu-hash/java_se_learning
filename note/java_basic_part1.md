@@ -6231,3 +6231,364 @@ new!
 
 ## 抽象类
 
+抽象类不能实例化
+
+抽象类中不一定有抽象方法，有抽象方法一定是抽象类
+
+抽象方法没有方法体
+
+抽象类可以有构造方法（用来给子类创建实例对象）
+
+抽象类的子类
+
+- 要么重写抽象类中所有的方法
+- 要么子类也是一个抽象类
+
+### 练习
+
+![image-20260804075515885](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260804075515885.png)
+
+```java
+package com.itheima.abstrsctDemo.abstrsctDemo1;
+
+/**
+ * 练习
+ * 编写带有抽象类的标准Javabean类
+ * 青蛙frog
+ * 狗Dog山羊Sheep
+ * 属性:名字，年龄
+ * 属性:名字，年龄
+ * 属性:名字，年龄
+ * 行为:吃虫子，喝水
+ * 行为:吃骨头，喝水
+ * 行为:吃艹，喝水
+ */
+public abstract class Animal {
+    String name;
+    int age;
+
+
+    public Animal() {
+    }
+
+    public Animal(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public abstract void eat();
+
+    public void drink(){
+        System.out.println("喝水");
+    }
+
+    /**
+     * 获取
+     * @return name
+     */
+    public String getName() {
+        return name;
+    }
+
+    /**
+     * 设置
+     * @param name
+     */
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    /**
+     * 获取
+     * @return age
+     */
+    public int getAge() {
+        return age;
+    }
+
+    /**
+     * 设置
+     * @param age
+     */
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public String toString() {
+        return "Animal{name = " + name + ", age = " + age + "}";
+    }
+}
+
+```
+
+```java
+package com.itheima.abstrsctDemo.abstrsctDemo1;
+
+public class Frog extends  Animal{
+
+
+    public Frog() {
+        super();
+    }
+
+    public Frog(String name, int age) {
+        super(name, age);
+    }
+
+    @Override
+    public void eat() {
+        System.out.println("吃虫子");
+    }
+
+    public String toString() {
+        return "Frog{}";
+    }
+}
+
+```
+
+```java
+package com.itheima.abstrsctDemo.abstrsctDemo1;
+
+public class Dog extends  Animal{
+    public Dog() {
+    }
+
+    public Dog(String name, int age) {
+        super(name, age);
+    }
+
+    @Override
+    public void eat() {
+        System.out.println("吃骨头");
+    }
+
+    public String toString() {
+        return "Dog{}";
+    }
+}
+
+```
+
+```java
+package com.itheima.abstrsctDemo.abstrsctDemo1;
+
+public class Sheep extends  Animal{
+    public Sheep() {
+    }
+
+    public Sheep(String name, int age) {
+        super(name, age);
+    }
+
+    @Override
+    public void eat() {
+        System.out.println("吃草");
+    }
+
+    public String toString() {
+        return "Sheep{}";
+    }
+}
+```
+
+###  抽象的意义
+
+在于统一标准，便于写统一基类的各个子类的各个程序员了解编写规则
+
+## 接口
+
+接口可以理解为一种更灵活的、简约的抽象类
+
+是一组方法的集合（没有属性），也就是一种规则，正对行为的抽象
+
+不过并不和继承或类绑定，可以**选择性使用**，而且**可以使用多个**
+
+### 如何定义一个接口
+
+```java
+public interface 接口名{}
+```
+
+接口不能实例化
+
+类和接口之间是实现关系
+
+```java
+public class Animal implements swim {...}
+```
+
+实现接口的类称为这个接口的**实现类**
+
+- 要么重写接口中所有抽象方法
+- 要么实现类的是一个抽象类
+
+一个类可以实现多个接口；和继承互不影响
+
+```java
+public class Animal implements swim, jump {...}
+```
+
+idea中可以直接创建接口文件
+
+![image-20260804082706727](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260804082706727.png)
+
+#### 小练习
+
+![image-20260804082552475](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260804082552475.png)
+
+```java
+package com.itheima.abstrsctDemo.abstrsctDemo2;
+
+public interface Swim {
+    public abstract void swim();
+}
+
+```
+
+```java
+package com.itheima.abstrsctDemo.abstrsctDemo2;
+
+
+public class Frog extends Animal implements Swim{
+
+
+    public Frog() {
+        super();
+    }
+
+    public Frog(String name, int age) {
+        super(name, age);
+    }
+
+    @Override
+    public void eat() {
+        System.out.println("吃虫子");
+    }
+
+    @Override
+    public void swim() {
+        System.out.println("蛙泳");
+    }
+
+    public String toString() {
+        return "Frog{}";
+    }
+}
+
+```
+
+### 接口中的成员特点
+
+**成员变量**
+
+- 只能是常量
+- 默认是：`public static final`
+
+**构造方法**
+
+- 没有，接口不能创建对象也不用给子类变量赋值
+
+**成员方法**
+
+- 只能是抽象方法
+- 默认是：`public abstract`，不过最好还是写上
+
+> 注：以上特性是JDK7-，之后再讲新特性
+
+### 接口与类的关系
+
+1.类与类之间能继承，不能多继承
+
+2.类可以实现多个接口，和继承不冲突
+
+注意，如果类实现的多个接口中有重名的抽象函数
+
+- 重名函数签名相同且返回值相同（方法名、参数列表、返回值），则类只需要重写其中一个方法就可以，这个重写的方法会覆盖两个重名函数
+
+  ![完全重名](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260804164820565.png)
+
+- 如果方法名相同但是参数列表不同，则当作重载分别实现
+
+  ```java
+  interface A { void test(int x); }
+  interface B { void test(String s); }
+  
+  class Impl implements A, B {
+      @Override
+      public void test(int x) { ... }   // 实现 A 的
+      @Override
+      public void test(String s) { ... } // 实现 B 的（方法签名不同，不算重写冲突）
+  }
+  ```
+
+- 签名相同但是返回类型不同，直接报错
+
+  > 这是JVM本身的特性，JVM是通过**方法名和参数列表**（也就是所谓的方法签名，返回值不参与区分）区分方法的，如果方法签名一样直接报错
+
+3.接口和接口之间是继承关系，可以多继承
+
+- 继承之后的接口中不用显式的重写出其基类接口的抽象方法
+
+- 但是，不用重写不代表没有继承，对于实现了子类接口的实现类，必须重写这个子类接口所继承的所有抽象方法
+
+  ```java
+  public interface Inter1 {
+      public abstract void method1();
+  }
+  public interface Inter2 {
+      public abstract void method2();
+  }
+  public interface Inter3 extends Inter1, Inter2{
+      public abstract void method3();
+  }
+  ```
+
+  ```java
+  public class InterImp implements Inter3{
+      @Override
+      public void method1() {
+      }
+      @Override
+      public void method2() {
+      }
+      @Override
+      public void method3() {
+      }
+  }
+  ```
+
+  
+
+### 接口和类的练习
+
+![image-20260804223854708](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260804223854708.png)
+
+没什么问题
+
+![答案](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260804225601030.png)
+
+### *接口新增的方法
+
+#### JDK7-：只能定义抽象方法
+
+#### JDK8+
+
+可以定义有方法体的方法，一共两种，默认方法和静态方法
+
+#### 接口的默认方法
+
+应用于之前**接口升级**（接口新增方法时）时其所有实现类要同步修改的问题
+
+```java
+public default 返回值 方法名(参数) { ... }
+```
+
+默认方法可以选择性重写，不一定非要重写
+
+
+
+#### JDK9
+
+#### 可以定义私有方法
+
