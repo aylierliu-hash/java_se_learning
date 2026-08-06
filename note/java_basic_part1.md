@@ -6618,3 +6618,146 @@ private 返回值类型 方法名(参数列表){...}
 private static 返回值类型 方法名(参数列表){...}
 ```
 
+举例：
+
+```java
+package com.itheima.interfaceDemo.interfaceDemo6;
+
+public interface InterA {
+
+    public default void show1(){
+        System.out.println("show1");
+//        System.out.println("假设这里有记录数据相关的100行代码");
+        show3();
+    }
+
+    public default void show2(){
+        System.out.println("show2");
+//        System.out.println("假设这里有记录数据相关的100行代码");
+        show3();
+    }
+
+    private void show3(){
+        System.out.println("假设这里有记录数据相关的100行代码");
+    }
+
+    public static void staticShow1(){
+        System.out.println("staticShow1");
+//        System.out.println("假设这里有加载数据相关的200行代码");
+        staticShow3();
+    }
+
+    public static void staticShow2(){
+        System.out.println("staticShow2");
+//        System.out.println("假设这里有加载数据相关的200行代码");
+        staticShow3();
+    }
+    
+    public static void staticShow3(){
+        System.out.println("假设这里有加载数据相关的200行代码");
+    }
+}
+
+```
+
+### *接口的应用
+
+#### 给实现类添加方法
+
+接口实际上就是行为的抽象，是一种规则
+
+#### 接口的多态
+
+接口多态和类的多态类似
+
+对于一个接口的实现类，可以使用接口本身对其进行向上转型
+
+```java
+Inter interImp1 = new InterImp1();
+```
+
+然后就可以用`interImp1`调用其重写的方法
+
+![用接口创建其实现类的实例对象](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260806171915961.png)
+
+或者将接口作为参数写入某个方法中
+
+![接口作为方法参数接收其实现类实例对象](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260806172119929.png)
+
+------
+
+和类的向上转型一样，
+
+接口也是**编译看左边，运行看右边**
+
+### *适配器设计模式
+
+> 这里讨论的是对于接口的适配器模式，在接口的默认方法出现后语法上可以被替换，但是在实际的生产中还是有用处的
+
+当一个接口中的方法过多，而我们只希望使用其中一个方法该怎么办呢？
+
+![image-20260806173733500](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260806173733500.png)
+
+## 内部类
+
+类中有五个成员：属性，方法（行为），构造方法，代码块，内部类
+
+内部类就是在一个类中再定义一个类：所以可以分为内部类、外部类和外部其他类
+
+```java
+public class Outer{
+	public class Inner{
+	
+	}
+}
+```
+
+
+
+![内部类](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260806174346379.png)
+
+内部类的访问特点：
+
+- 内部类可以直接访问外部类对象，包括私有
+- 外部类访问内部类成员需要创建对象
+
+![image-20260806185200982](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260806185200982.png)
+
+内部类在实际中的应用有：ArraryList的迭代器
+
+### 成员内部类
+
+写在成员位置的内部类
+
+> 类中的成员指的是其方法外的位置
+
+#### 成员内部类的代码如何书写
+
+```java
+package com.itheima.innerClassDemo.innerClassDemo1;
+
+public class Car {
+    String carName;
+    private int carAge;
+    String carColor;
+
+    public void show(){
+        System.out.println("车名："+carName);
+//        System.out.println(engineAge);
+    }
+
+    class Engine{
+        int engineAge;
+        String engineColor;
+
+        public void show(){
+            //内部类可以访问外部类的成员变量，包括私有
+            System.out.println("车名："+carName);
+            System.out.println("车龄："+carAge);
+        }
+    }
+}
+```
+
+成员内部类也能被访问控制权限修饰符和静态修饰符修饰
+
