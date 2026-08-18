@@ -5795,6 +5795,8 @@ p.s.这里补充说明一下，编译检查的时候是先看左边的类型，�
 
 [之前在讲虚方法中有提及](#向上转型没法调用子类特有的成员)
 
+<a id="在向上转型的情况下调用子类的特有的成员"></a>
+
 那么该怎么在向上转型的情况下，调用子类的特有的成员呢？
 
 答：用向下转型除掉向上转型的情况
@@ -6759,5 +6761,148 @@ public class Car {
 }
 ```
 
-成员内部类也能被访问控制权限修饰符和静态修饰符修饰
+成员内部类也能被访问控制权限修饰符和静态修饰符修饰，不过对于用静态修饰的成员内部类我们称为静态内部类，一般所说的成员内部类默认不是静态的
+
+#### 如何创建成员内部类对象
+
+先看方法二
+
+##### 方式一：在外部类编写方法，对外提供内部类对象
+
+> 一般就是在私有内部类的情况下使用
+
+```java
+package com.itheima.innerClassDemo.innerClassDemo2;
+
+public class Outer {
+
+    private class Inner{
+
+    }
+
+    public Inner getInstance(){
+        return new Inner();
+
+    }
+}
+```
+
+```java
+package com.itheima.innerClassDemo.innerClassDemo2;
+
+public class Test {
+    static void main(String[] args) {
+
+//        Outer.Inner inner = new Outer().new Inner();
+        Outer outer = new Outer();
+        //方式一：使用Object接收
+        Object inner = outer.getInstance();
+        //方式二：不接收，直接调用
+        System.out.println(outer.getInstance());
+    }
+}
+```
+
+补充说明：`sout`输出的内部类
+
+```java
+com.itheima.innerClassDemo.innerClassDemo2.Outer$Inner@23fc625e
+```
+
+用`$`符号隔开
+
+------
+
+另外，一个经典应用是`ArrayList`中的迭代器
+
+![image-20260818073957184](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260818073957184.png)
+
+##### 方式二：直接创建`外部类命.内部类名 对象名 = 外部类对象.内部类对象`
+
+要针对一个特定的已经创建的外部类实例对象去创建内部类对象
+
+不能跳过外部类实例对象，直接创建内部类对象
+
+```java
+Outer.Inner inner = new Outer().new Inner();
+```
+
+以上代码实际上是两行代码
+
+```java
+Outer.PublicInner publicInner1 = new Outer().new PublicInner();
+//等价于
+Outer outer1 = new Outer();
+Outer.PublicInner publicInner2 = outer1.new PublicInner();
+```
+
+------
+
+这里补充一点，
+
+###### 注意：内部类引用的创建
+
+由于是在`Test`中，也就是外部类外部，所以内部类的引用需要通过外部类来调用
+
+但是如果在内部类内部的方法中，就不需要通过外部类了
+
+```java
+Inner inner = outer.new Inner();
+```
+
+见[内部类的练习](#内部类的练习)
+
+###### 注意：访问内部类的成员
+
+承接上文，在使用`Object`接收内部类，也就是向上转型的情况下，要访问内部类的成员变量，需要先向下转型还原，然后再调用
+
+其实就是和之前差不多，[点击查看在向上转型的情况下调用子类的特有的成员](#在向上转型的情况下调用子类的特有的成员)
+
+![image-20260818165316936](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260818165316936.png)
+
+###### 注意：私有
+
+但是如果内部类是私有的，就不能直接在外界创建对象
+
+![私有不能直接创建](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260815083130949.png)
+
+这时候应该使用[第一种方法](#方式一：在外部类编写方法，对外提供内部类对象)
+
+##### 小练习：关于内部类的`this`
+
+<a id="内部类的练习"></a>
+
+![image-20260818074044883](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260818074044883.png)
+
+![image-20260818170117606](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260818170117606.png)
+
+```java
+ //另外说明，规范的做法是这样的
+System.out.println(a);
+System.out.println(this.a);
+System.out.println(Outer.this.a);
+```
+
+我们之前学过，[this是当前对象的地址值](#`this`和`super`关键字总结)
+
+而对于内部类对象，它有两个`this`，一个是指向自己的`this`，一个是指向其对应外部类对象的`Outer.this`
+
+### 静态内部类
+
+> 可以类比以往的静态特性，也就是和实例对象的解耦
+
+静态内部类只能访问外部类的静态成员，如果需要访问外部类的非静态成员则需要创建对象
+
+由于是静态的内部类，和实例对象解耦，也就不需要外部实例对象去创建
+
+```
+Outer.Inner Inner = new Inner();
+```
+
+
+
+```java
+Outer outer = new Outer();
+Outer.Inner Inner = outer.new Inner();
+```
 
