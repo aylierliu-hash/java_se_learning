@@ -6838,7 +6838,19 @@ Outer.PublicInner publicInner2 = outer1.new PublicInner();
 
 ------
 
-这里补充一点，
+这里补充一点，在一行代码直接创建内部类对象中，由于我们隐式的跳过了对外部类对象赋值到一个具体引用上
+
+```java
+Outer.PublicInner publicInner1 = new Outer().new PublicInner();
+```
+
+其中的
+
+```java
+new Outer()
+```
+
+并没有办法通过某个具体的引用去显式的调用，它是一个“**匿名对象**”
 
 ###### 注意：内部类引用的创建
 
@@ -6899,7 +6911,7 @@ System.out.println(Outer.this.a);
 Outer.Inner Inner = new Inner();
 ```
 
-
+和需要外部实例去创建的对比一下
 
 ```java
 Outer outer = new Outer();
