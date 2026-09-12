@@ -5238,7 +5238,7 @@ oversea student-----superlunch
 
 2. `@Override`注解标识重写方法，能帮忙检测语法问题，给JVM看的注释
 
-   > 这里的语法问题是正对重写的，也就是说一个正常的方法但是不符合重写规范注释也会提示
+   > 这里的语法问题是针对重写的，也就是说一个正常的方法但是不符合重写规范注释也会提示
 
 ![@Override注释](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260728165135785.png)
 
@@ -5248,9 +5248,13 @@ oversea student-----superlunch
 
 2. 重写时，子类的方法权限必须大于等于基类（public>protected>private）
 
-3. 重写时，子类的返回值类型必须小于等于基类
+3. 重写时，子类的返回值类型必须**小于等于**基类的返回值类型
 
-   > 这里的小于对于继承关系，即子类的返回值类型，必须是基类的子类或间接子类
+   > 这里的小于等于是指
+   >
+   > 如果子类方法的返回值如果是基础数据类型，则必须完全相同
+   >
+   > 如果子类的返回值类型是引用类型，则其必须是基类的子类或间接子类
 
 4. 非虚方法（私有静态final）不能被重写
 
@@ -5856,6 +5860,12 @@ JDK14之后出现的，简化了向下转型中条件判断和强制转型的步
         }
 ```
 
+------
+
+这里来一道题目吧，来自day15作业第二题
+
+![image-20260912171424400](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260912171424400.png)
+
 #### 总结：向上转型和向下转型——引用数据类型的类型转换方式
 
 向上转型时安全的，可以手动也可以自动实现
@@ -6414,6 +6424,14 @@ public interface 接口名{}
 
 接口不能实例化
 
+> 接口不能实例化，但是接口的实现类（也就是实现了这个接口的类），可以实例化
+>
+> 同时实现类的实例对象可以被接口的引用指向（向上转型）
+>
+> 所以接口类型也是可以作为方法的参数和返回值的，不过要知道这里并不是接口的实例对象，而是接口实现类的实例对象
+>
+> [接口作为方法的返回值的例子（来自匿名内部类）](#接口作为方法的返回值)
+
 类和接口之间是实现关系
 
 ```java
@@ -6497,6 +6515,8 @@ public class Frog extends Animal implements Swim{
 - 默认是：`public abstract`，不过最好还是写上
 
 > 注：以上特性是JDK7-，之后再讲新特性
+
+
 
 ### 接口与类的关系
 
@@ -6672,6 +6692,12 @@ public interface InterA {
 
 接口多态和类的多态类似
 
+> 也就是说，在实现接口方面，可以简单理解为继承一样的关系
+>
+> 任何一个实现了某个接口的实现类，可以简单视为这个接口的“子类”
+>
+> 同理，可以向上转型
+
 对于一个接口的实现类，可以使用接口本身对其进行向上转型
 
 ```java
@@ -6683,6 +6709,8 @@ Inter interImp1 = new InterImp1();
 ![用接口创建其实现类的实例对象](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260806171915961.png)
 
 或者将接口作为参数写入某个方法中
+
+任何实现了该接口的类的实例对象都可以作为参数传入这个方法中
 
 ![接口作为方法参数接收其实现类实例对象](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260806172119929.png)
 
@@ -6903,18 +6931,132 @@ System.out.println(Outer.this.a);
 
 > 可以类比以往的静态特性，也就是和实例对象的解耦
 
-静态内部类只能访问外部类的静态成员，如果需要访问外部类的非静态成员则需要创建对象
+静态内部类实际上就是静态的成员内部类
+
+#### 如何创建静态内部类
 
 由于是静态的内部类，和实例对象解耦，也就不需要外部实例对象去创建
 
 ```
-Outer.Inner Inner = new Inner();
+Outer.Inner inner = new Outer.Inner();
 ```
 
-和需要外部实例去创建的对比一下
+> 和需要外部实例去创建的对比一下
+>
+> ```java
+> Outer outer = new Outer();
+> Outer.Inner Inner = outer.new Inner();
+> ```
+>
+
+#### 静态内部类访问外部类的成员
+
+静态内部类只能直接访问外部类的静态成员，
+
+![image-20260904180548297](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260904180548297.png)
+
+如果需要访问外部类的非静态成员则需要创建对象
+
+![image-20260906191558690](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260906191558690.png)
+
+#### 如何访问内部类的成员（测试类中）
+
+对于非静态成员，通过内部类实例对象去访问
+
+创建内部类实例对象的时候注意可以直接通过内部类类名创建，不依赖于某个外部类实例变量
+
+对于静态成员，联系之前所学，应当直接使用类名调用
+
+![image-20260906195456435](C:\Users\Aylier\AppData\Roaming\Typora\typora-user-images\image-20260906195456435.png)
+
+### 局部内部类
+
+定义在方法中的内部类，类似于方法中的**局部变量**
+
+- 能修饰局部变量的也能修饰局部内部类，不能修饰的则同样不能
+
+![](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908145024939.png)
+
+![image-20260908150505038](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908150505038.png)
+
+外界无法直接使用，需要在方法内部创建对象并使用
+
+![image-20260908150717833](C:\Users\Aylier\AppData\Roaming\Typora\typora-user-images\image-20260908150717833.png)
+
+![image-20260908154603199](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908154603199.png)
+
+可以直接访问外部类的成员，也可以访问方法内的局部变量
+
+![image-20260908154720972](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908154720972.png)
+
+### 匿名内部类
+
+本质上就是隐藏了名字的内部类，可以写在成员位置，也可以写在局部位置（也就是说匿名内部类不是局部内部类，两者是并列的）
+
+> 对，在可见的代码中完全看不到名字的
 
 ```java
-Outer outer = new Outer();
-Outer.Inner Inner = outer.new Inner();
+new 所继承的类名或所实现的接口名 () {
+	重写方法
+}
 ```
 
+其中匿名内部类的部分其实就是`{...重写的方法...}`部分，花括号之前的部分是其所继承或实现的类或接口的名字，new关键字就是用来创建的；
+
+#### 匿名内部类的“匿名”
+
+不过在实际的输出的`.class`文件中，还是可见的
+
+![image-20260908172254679](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908172254679.png)
+
+通过反编译可以还原回java代码
+
+![image-20260908173730264](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908173730264.png)
+
+
+
+#### 匿名内部类的创建
+
+匿名内部类能通过继承类或者实现接口来创建
+
+![image-20260908165512534](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908165512534.png)
+
+> [回顾一下接口的成员特点，理解为什么接口中的修饰符冗余了](#接口中的成员特点)
+
+![image-20260908170423315](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908170423315.png)
+
+#### 匿名内部类的使用
+
+基本上，在任何可以填入**类或者类的实例对象**的地方都可以使用
+
+比如，之前学的关于基类引用指向子类对象，然后作为基类类型参数传入方法，也就是[向上转型](#多态举例)
+
+当时为了执行不同动物的同一行为的不同逻辑，创建了动物子类（猫猫狗狗），在子类中对基类动物中的方法（动物吃）进行重写，实现自己的行为逻辑（吃骨头）
+
+但是，如果我们只需要使用一次这个动物子类，那么为了它专门创建一个类文件就显得有些浪费了，对于这种“**一次性**”使用的情况，我们就可以使用匿名内部类
+
+![匿名内部类的使用](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260909172149963.png)
+
+除此之外，一次性的场景还有接口的一次性实现类的情况，见作业
+
+#### 匿名内部类作业
+
+之前有说过，匿名内部类及其实例对象能在一般可以使用类及实例对象的地方使用
+
+不过有时候可能一下子反应不过来（光看需求的话）
+
+所以仔细复习这一部分，这里的作业对应了部分常见情况
+
+##### 作为方法的返回值
+
+<a id="接口作为方法的返回值"></a>
+
+![image-20260912183427635](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260912183427635.png)
+
+##### 作为方法的形参
+
+![image-20260912222205635](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260912222205635.png)
+
+##### 接口作为类的成员变量类型，于是匿名内部类作为构造方法的参数传入
+
+![image-20260912230613458](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260912230613458.png)

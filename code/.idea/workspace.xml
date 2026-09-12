@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="5a08e545-4032-4a26-a967-53595bf239a5" name="更改" comment="">
+      <change afterPath="$PROJECT_DIR$/.idea/code.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment01/Rectangle.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment01/Round.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment01/Shape.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment01/Test.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment02/NewPhone.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment02/OldPhone.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment02/Phone.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment02/Play.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment02/Test.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment03/Fun.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment03/FunDemo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment03/Play.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment03/PlayDemo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment04/Inter.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment04/Outer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment04/OuterDemo.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment05/A.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment05/ImpA.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment05/InterA.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment05/Test.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment06/B.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment06/InterB.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/assignment/assignment06/Test.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo5/Outer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo5/Test.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo6/Animal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo6/Swim.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo6/Test.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo7/Animal.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo7/Swim.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo7/Test.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/MarsCodeWorkspaceAppSettings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/dataSources.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/runConfigurations.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/day07-code/day07-code.iml" beforeDir="false" afterPath="$PROJECT_DIR$/day07-code/day07-code.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/day13-code/day13-code.iml" beforeDir="false" afterPath="$PROJECT_DIR$/day13-code/day13-code.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/day14-code/day14-code.iml" beforeDir="false" afterPath="$PROJECT_DIR$/day14-code/day14-code.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo4/Outer.java" beforeDir="false" afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo4/Outer.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo4/Test.java" beforeDir="false" afterPath="$PROJECT_DIR$/day15-code/src/com/itheima/innerClassDemo/innerClassDemo4/Test.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../note/java_basic_part1.md" beforeDir="false" afterPath="$PROJECT_DIR$/../note/java_basic_part1.md" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 1
+}</component>
+  <component name="ProjectId" id="3J5tzeAEKlbdoDWx53ewzPQuSm6" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "D:/java_course/java_se_learning/code",
+    "node.js.detected.package.jshint": "true",
+    "node.js.selected.package.jshint": "",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "项目",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.0",
+    "settings.editor.selected.configurable": "preferences.pluginManager",
+    "应用程序.FunDemo.executor": "Run",
+    "应用程序.OuterDemo.executor": "Run",
+    "应用程序.PlayDemo.executor": "Run",
+    "应用程序.Test.executor": "Run",
+    "应用程序.com.itheima.assignment.assignment01.Test.executor": "Run",
+    "应用程序.com.itheima.assignment.assignment02.Test.executor": "Run",
+    "应用程序.com.itheima.assignment.assignment06.Test.executor": "Run"
+  }
+}]]></component>
+  <component name="RunManager" selected="应用程序.com.itheima.assignment.assignment06.Test">
+    <configuration name="FunDemo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.itheima.assignment.assignment03.FunDemo" />
+      <module name="day15-code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.itheima.assignment.assignment03.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="OuterDemo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.itheima.assignment.assignment04.OuterDemo" />
+      <module name="day15-code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.itheima.assignment.assignment04.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="PlayDemo" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.itheima.assignment.assignment03.PlayDemo" />
+      <module name="day15-code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.itheima.assignment.assignment03.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="Test" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.itheima.assignment.assignment05.Test" />
+      <module name="day15-code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.itheima.assignment.assignment05.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <configuration name="com.itheima.assignment.assignment06.Test" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
+      <option name="MAIN_CLASS_NAME" value="com.itheima.assignment.assignment06.Test" />
+      <module name="day15-code" />
+      <extension name="coverage">
+        <pattern>
+          <option name="PATTERN" value="com.itheima.assignment.assignment06.*" />
+          <option name="ENABLED" value="true" />
+        </pattern>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="应用程序.com.itheima.assignment.assignment06.Test" />
+        <item itemvalue="应用程序.Test" />
+        <item itemvalue="应用程序.FunDemo" />
+        <item itemvalue="应用程序.PlayDemo" />
+        <item itemvalue="应用程序.OuterDemo" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-34e2839f716b-intellij.indexing.shared.core-IU-262.9437.185" />
+        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.9437.185" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="5a08e545-4032-4a26-a967-53595bf239a5" name="更改" comment="" />
+      <created>1788963023847</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1788963023847</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+</project>
