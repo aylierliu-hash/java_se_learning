@@ -7060,3 +7060,278 @@ new 所继承的类名或所实现的接口名 () {
 ##### 接口作为类的成员变量类型，于是匿名内部类作为构造方法的参数传入
 
 ![image-20260912230613458](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260912230613458.png)
+
+# Day16-阶段项目
+
+GUI（Graphic User Interface）图形化用户界面
+
+在Java中有两套图形化体系
+
+- AWT包，最早出，但是有兼容性为题
+- Swing包，本教程使用
+
+## 界面的搭建
+
+由组件构成：
+
+- JFrame：窗体
+  - 其顶层基类是``Component`，其中有长宽高等组件的共有属性
+
+- JMenuBar：菜单栏
+- JLabel：文字和图片的容器（这个类似于html的标签）
+
+![image-20260913083254598](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260913083254598.png)  
+
+```java
+package com.itheima.ui;
+
+import javax.swing.*;
+
+public class Test {
+    static void main(String[] args) {
+        //1.创建一个游戏主界面
+        //属性行为
+        //拼图上下左右移动
+        //统计移动部署步数
+        //意见通关
+        //恶搞朋友
+        //查看最终效果
+        JFrame gameFrame = new JFrame();
+        gameFrame.setSize(603, 680);
+        gameFrame.setVisible(true);
+
+        //2.创建一个登录界面
+        //获取用户输入的用户名和密码
+        //比较密码验证码正确性
+        //生成验证码
+        JFrame loginFrame = new JFrame();
+        loginFrame.setSize(488, 430);
+        loginFrame.setVisible(true);
+
+        //3.创建一个注册界面
+        //获取输入
+        //比较两个密码是否相同
+        //判断用户名是否已被使用
+        JFrame registerFrame = new JFrame();
+        registerFrame.setSize(488, 430);
+        registerFrame.setVisible(true);
+    }
+}
+
+```
+
+效果是生成三个窗体
+
+![image-20261017160422755](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261017160422755.png)
+
+但是一般情况下，`main()`方法只作为程序的入口，不会写入过多的逻辑，所以需要对以上代码进行改写
+
+------
+
+对于各个窗体的分别创建三个继承了`JFrame`类的类，再创建`App`类作为启动类
+
+![image-20261017211854407](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261017211854407.png)
+
+## 界面设置
+
+```java
+package com.itheima.ui;
+
+import javax.swing.*;
+public class GameJFrame extends JFrame{
+    public GameJFrame() {
+        //设置界面的宽高
+        this.setSize(603, 680);
+        //设置界面的标题
+        this.setTitle("拼图单机版 v1.0");
+        //设置界面置顶
+        this.setAlwaysOnTop(true);
+        //设置页面居中
+        this.setLocationRelativeTo(null);
+        //设置关闭模式（否则只点击窗口的关闭叉叉无法关闭，JVM仍在运行）
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        //让界面显示出来，建议写在最后
+        this.setVisible(true);
+
+
+    }
+}
+```
+
+### 关闭模式
+
+```java
+setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+```
+
+这里的参数可以直接填写整数
+
+![image-20261103225408831](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261103225408831.png)
+
+不过在`JFrame` 所继承的`WindowConstants`中有设置常量
+
+![image-20261103225752835](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261103225752835.png)
+
+首先来讲讲JVM什么时候会关闭：
+
+JVM可以被程序主动控制关闭，也可以自动退出
+
+在不被程序控制关闭的情况下，JVM需要满足两个条件才能自行退出（也就是说不是`main()`方法结束就退出的）
+
+1. 所有非守护进程结束
+2. AWT等GUI框架不再有需要维持运行的活动
+
+而页面本身是占有相关AWT资源的，所以**是否真正销毁了页面，影响虚拟机能否正常关闭**
+
+- `DO_NOTHING_ON_CLOSE`：0，如名，关闭时什么都不做，**甚至不关闭页面**，只能在终端手动关闭虚拟机
+- `HIDE_ON_CLOSE`：1，默认的，只关闭页面，隐藏页面不销毁，虚拟机，同上在终端手动关闭虚拟机
+- `DISPOSE_ON_CLOSE`：2，关闭页面，并销毁页面，释放AWT资源
+  - 如果所有AWT等资源都释放了，且所有非守护进程结束，则JVM自动关闭
+  - 如果不满足条件，比如还有别的页面没有销毁（设置成0或1），则JVM无法自动关闭
+- `EXIT_ON_CLOSE`：3，关闭页面时，关闭虚拟机（主动控制）
+
+![JVM退出机制及页面关闭方式对其的影响.drawio](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204165957796.png)
+
+所以实际应用中，也就是一个程序有多个独立窗口的情况下，一般建议：
+
+- 主窗口：使用EXIT_ON_CLOSE，关闭页面关闭整个程序
+- 子窗口：使用DISPOSE_ON_CLOSE，关闭只销毁
+
+## 菜单制作
+
+![构成菜单的类](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204171559122.png)
+
+一个页面只能有一个菜单栏，可以有多个菜单，一个菜单里可以有多个菜单项（或称为*条目*）
+
+菜单栏、菜单、菜单项都是类，需要先创建对象再调用
+
+```java
+JMenuBar menuBar = new JMenuBar();
+JMenu functionMenu = new JMenu("功能");
+JMenuItem replayItem = new JMenuItem("新游戏");
+```
+
+然后需要通过添加，建立联系
+
+```java
+functionMenu.add(replayItem);
+menuBar.add(functionMenu);
+```
+
+最后再给页面设置对应菜单栏
+
+```java
+this.setJMenuBar(menuBar);
+```
+
+### 添加菜单
+
+![image-20261204171953967](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204171953967.png)
+
+```java
+//初始化菜单
+//创建菜单栏
+JMenuBar menuBar = new JMenuBar();
+//创建功能菜单
+JMenu functionMenu = new JMenu("功能");
+JMenu aboutMenu = new JMenu("关于我们");
+//创建功能菜单项
+JMenuItem replayItem = new JMenuItem("新游戏");
+JMenuItem reLoginItem = new JMenuItem("重新登录");
+JMenuItem closeItem = new JMenuItem("关闭游戏");
+
+JMenuItem accountItem = new JMenuItem("公众号");
+
+//将菜单项添加到对应菜单中
+functionMenu.add(replayItem);
+functionMenu.add(reLoginItem);
+functionMenu.add(closeItem);
+
+aboutMenu.add(accountItem);
+
+//将菜单添加到菜单栏中
+menuBar.add(functionMenu);
+menuBar.add(aboutMenu);
+
+//把菜单栏对象添加到当前页面中
+this.setJMenuBar(menuBar);
+```
+
+### 整理成方法
+
+ctrl+alt+m快捷键，设置选中代码为方法
+
+![image-20261204192550312](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204192550312.png)
+
+## 添加图片
+
+图片对应的类为`ImageIcon`
+
+```java
+ImageIcon icon = new ImageIcon("文件路径");
+```
+
+不过需要把图片放到`JLabel`中，通过label来调整其位置
+
+```java
+JLabel label = new JLabel(icon);
+```
+
+再把管理容器添加把界面中
+
+```java
+this.add(label);
+```
+
+------
+
+关于文件路径如何获取：右键复制路径
+
+![image-20261204201546722](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204201546722.png)
+
+![image-20261204201636526](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204201636526.png)
+
+### 初始化图片
+
+写出方法名，alt+回车快捷键，在当前类创建该名字的方法
+
+![image-20261204200644557](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204200644557.png)
+
+```java
+private void initImage() {
+    //创建一个图片对象
+    ImageIcon icon = new ImageIcon("D:\\java_course\\java_se_learning\\code\\day16-code\\image\\animal\\animal3\\3.jpg");
+    //创建一个标签容器对象
+    JLabel label = new JLabel(icon);
+    //把管理容器添加到页面中
+    this.add(label);
+}
+```
+
+不过图片默认放在最中央，还得设置标签容器坐标位置
+
+### 设置图片位置
+
+#### 布局管理器
+
+首先先来说说**布局管理器**，布局管理器Java AWT/Swing 提供的一套用于管理组件位置和大小的机制
+
+它主要负责管理一个页面中，除了页面标题和菜单栏的**内容面板（ContentPane）**中的组件的位置和大小
+
+有多种布局方式：
+
+![image-20261204212128813](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204212128813.png)
+
+启用时，会根据组件数量自动调整其大小和位置进行填充，默认为边界布局（BorderLayout），所以之前“图片会默认放在最中央”
+
+不过这里我们的拼图更适用于**绝对定位**，也就是我们手动设置每个组件的位置和大小
+
+所以需要取消布局管理器
+
+```java
+this.setLayout(null);
+```
+
+#### 在内容面板中添加图片
+
