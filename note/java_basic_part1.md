@@ -7327,11 +7327,40 @@ private void initImage() {
 
 不过这里我们的拼图更适用于**绝对定位**，也就是我们手动设置每个组件的位置和大小
 
-所以需要取消布局管理器
+所以需要先取消布局管理器，再设置其坐标
 
 ```java
 this.setLayout(null);
 ```
 
 #### 在内容面板中添加图片
+
+```java
+private void initImage() {
+    //关闭布局管理器
+    this.setLayout(null);
+
+    //创建一个图片对象
+    ImageIcon icon = new ImageIcon("D:\\java_course\\java_se_learning\\code\\day16-code\\image\\animal\\animal3\\3.jpg");
+    //创建一个标签容器对象
+    JLabel label = new JLabel(icon);
+    label.setBounds(0, 0, 105, 105);
+    //把管理容器添加到页面中
+    //this.add(label);
+    this.getContentPane().add(label);
+}
+```
+
+------
+
+补充说明：
+
+```java
+//this.add(label);
+    this.getContentPane().add(label);
+```
+
+这里的两种把含有图片的容器标签添加到内容面板（ContentPanel）的方法是一样的，此处的`this`指向当前页面，而页面对于`add()`方法会自动调用当前页面的内容面板的`add()`方法；所以和另一种先获取当前页面的内容面板，再通过面板调用其`add()`方法本质上没有区别
+
+------
 

@@ -1,6 +1,10 @@
 package com.itheima.ui;
 
 import javax.swing.*;
+import java.util.ArrayList;
+
+import static java.util.Collections.shuffle;
+
 public class GameJFrame extends JFrame{
     public GameJFrame() {
         //初始化界面
@@ -20,14 +24,40 @@ public class GameJFrame extends JFrame{
     private void initImage() {
         //关闭布局管理器
         this.setLayout(null);
-        //创建一个图片对象
-        ImageIcon icon = new ImageIcon("D:\\java_course\\java_se_learning\\code\\day16-code\\image\\animal\\animal3\\3.jpg");
-        //创建一个标签容器对象
-        JLabel label = new JLabel(icon);
-        label.setBounds(0, 0, 105, 105);
-        //把管理容器添加到页面中
-        this.add(label);
-        this.getContentPane().add(label);
+
+        randomizePuzzel();
+    }
+
+    //随机图片
+    private void randomizePuzzel() {
+        ArrayList<Integer> picList = new ArrayList<>();
+        for (int i = 0; i < 16; i++) {
+            picList.add(i);
+        }
+        shuffle(picList);
+
+        placePuzzel(picList);
+    }
+
+    //重置图片
+    private void resetPuzzel() {
+        ArrayList<Integer> picList = new ArrayList<>();
+        for (int i = 0; i < 16; i++) {
+            picList.add(i);
+        }
+
+        placePuzzel(picList);
+    }
+
+    //放置图片，辅助随机打乱和重置图片方法
+    private void placePuzzel(ArrayList<Integer> picList) {
+
+        for (int i = 0; i < 16; i++) {
+            int picNum = picList.get(i);
+            JLabel label = new JLabel(new ImageIcon("D:\\java_course\\java_se_learning\\code\\day16-code\\image\\animal\\animal3\\" + (picNum + 1) + ".jpg"));
+            label.setBounds(i%4*105, i/4*105, 105, 105);
+            this.getContentPane().add(label);
+        }
     }
 
     private void initJMenuBar() {
