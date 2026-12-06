@@ -6624,6 +6624,57 @@ public static 返回值类型 方法名(参数列表){...}
 
 ![image-20260805162333848](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260805162333848.png)
 
+##### 函数式接口和Lambda表达式
+
+函数式接口指的是只有一个方法的接口
+
+> 也就是说，这个接口就像一个函数（方法）一样
+
+这种只有一个方法的接口Java1的时候就有，当时就常和匿名内部类结合作为参数传入某个方法
+
+```java
+new Thread(new Runnable() {
+    @Override
+    public void run() {
+        System.out.println("线程运行");
+    }
+}).start();
+```
+
+> 对于偏一次性使用的方法，这样实现比较方便
+
+不过现在Java8+和Lambda表达式结合起来，在以上场景的应用更为方便了
+
+```java
+new Thread(() -> {
+    System.out.println("线程运行");
+}).start();
+```
+
+目前阶段，理解Lambda表达式和匿名内部类实现机制不一样，并不只是简化了写法就可以
+
+###### Lambda表达式（简单讲讲）
+
+一种专门针对简化函数式接口而设置的东西
+
+格式为：
+
+```java
+(参数列表) -> {
+    方法体
+}
+```
+
+比如
+
+```java
+() -> {
+    System.out.println("Hello");
+}
+```
+
+
+
 #### JDK9+：可以定义私有方法
 
 目的是，对于一个接口中的默认方法，可能有重复，所以需要抽取相同代码，对于这个相同代码，我们不希望给外界知道，所以设置为私有方法
@@ -7061,7 +7112,7 @@ new 所继承的类名或所实现的接口名 () {
 
 ![image-20260912230613458](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260912230613458.png)
 
-# Day16-阶段项目
+# Day16-阶段项目（上）
 
 GUI（Graphic User Interface）图形化用户界面
 
@@ -7363,4 +7414,466 @@ private void initImage() {
 这里的两种把含有图片的容器标签添加到内容面板（ContentPanel）的方法是一样的，此处的`this`指向当前页面，而页面对于`add()`方法会自动调用当前页面的内容面板的`add()`方法；所以和另一种先获取当前页面的内容面板，再通过面板调用其`add()`方法本质上没有区别
 
 ------
+
+这里我通过遍历放置图片，包括随机和重置图片
+
+> 课程写法使用的是二位数组，个人觉得太麻烦了
+
+```java
+    private void initImage() {
+        //关闭布局管理器
+        this.setLayout(null);
+
+        randomizePuzzel();
+    }
+
+    //随机图片
+    private void randomizePuzzel() {
+        ArrayList<Integer> picList = new ArrayList<>();
+        for (int i = 0; i < 16; i++) {
+            picList.add(i);
+        }
+        shuffle(picList);
+
+        placePuzzel(picList);
+    }
+
+    //重置图片
+    private void resetPuzzel() {
+        ArrayList<Integer> picList = new ArrayList<>();
+        for (int i = 0; i < 16; i++) {
+            picList.add(i);
+        }
+
+        placePuzzel(picList);
+    }
+
+    //放置图片，辅助随机打乱和重置图片方法
+    private void placePuzzel(ArrayList<Integer> picList) {
+
+        for (int i = 0; i < 16; i++) {
+            int picNum = picList.get(i);
+            JLabel label = new JLabel(new ImageIcon("D:\\java_course\\java_se_learning\\code\\day16-code\\image\\animal\\animal3\\" + (picNum + 1) + ".jpg"));
+            label.setBounds(i%4*105, i/4*105, 105, 105);
+            this.getContentPane().add(label);
+        }
+    }
+```
+
+## 事件
+
+- 事件源：按钮、图片、窗体
+- 事件：某些操作
+  - 例如鼠标单机、鼠标滑动、空格之类的
+- 绑定监听：当事件源上发生了某个事件，则执行某段代码
+
+常见的监听器有：
+
+1. KeyListener：键盘监听，例如游戏中的快捷键
+2. MouseListener：鼠标监听
+3. ActionListener：动作监听，是一个简单的监听器，同时监听鼠标左键和键盘空格
+
+这里简单起见，先使用ActionListenner
+
+### 按钮
+
+```java
+JButton button = new JButton("Click Me");
+button.setBounds(200, 200, 100, 30);
+button.addActionListener(new MyActionListener());
+this.getContentPane().add(button);
+```
+
+先创建按钮对象，设置其大小和位置，给按钮添加事件监听器，给页面添加这个按钮
+
+### 事件监听器
+
+对于事件监听器的添加，我们使用的是如下这个方法
+
+```java
+public void addActionListener(ActionListener l) {
+        listenerList.add(ActionListener.class, l);
+}
+```
+
+需要传入一个ActionListener接口的实现类对象，那么这个实现类对象怎么获取呢？有三种方法
+
+#### 创建实现类
+
+通过创建一个实现类`MyActionListener`
+
+```java
+package com.itheima.actionListenerDemo;
+
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+public class MyActionListener implements ActionListener{
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        System.out.println("the button has been clicked");
+        System.out.println("创建ActionListener的实现类MyActionListener");
+    }
+}
+
+```
+
+再在所需位置创建其对象即可
+
+```java
+package com.itheima.actionListenerDemo;
+
+import javax.swing.*;
+/*
+通过实现ActionListener接口，实现点击按钮，控制台输出内容
+ */
+public class ActionListenerDemo1 extends JFrame {
+    public ActionListenerDemo1() {
+        //设置界面的宽高
+        this.setSize(603, 680);
+        //设置界面的标题
+        this.setTitle("ActionListenerDemo1");
+        //设置界面置顶
+        this.setAlwaysOnTop(true);
+        //设置页面居中
+        this.setLocationRelativeTo(null);
+        //设置关闭模式（否则只点击窗口的关闭叉叉无法关闭，JVM仍在运行）
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //设置界面可见
+        this.setVisible(true);
+
+        JButton button = new JButton("Click Me");
+        button.setBounds(200, 200, 100, 30);
+
+        button.addActionListener(new MyActionListener());
+        this.getContentPane().add(button);
+        
+        //设置界面可见
+        this.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new ActionListenerDemo1();
+    }
+}
+
+```
+
+> 这里的demo使用的是在一个页面类中，添加按钮，且在这个类中进行测试
+>
+> 之后的demo也类似，不再赘述
+
+不过呢，这样创建的实现类只用一次就报废了，多少有点浪费，可以使用我们之前学的匿名内部类
+
+[点击回顾匿名内部类](#匿名内部类)
+
+#### 使用匿名内部类
+
+```java
+button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                System.out.println("the button has been clicked");
+                System.out.println("通过匿名内部类的方式实现ActionListener接口，并重写其中的方法");
+            }
+        });
+```
+
+##### 使用函数式接口和Lambda
+
+[点击回顾](#函数式接口和Lambda表达式)
+
+```java
+button.addActionListener(e -> {
+    System.out.println("the button has been clicked");
+    System.out.println("通过匿名内部类的方式实现ActionListener接口，并重写其中的方法");
+    System.out.println("通过Lambda表达式实现ActionListener接口");
+});
+```
+
+这里的e就是`ActionListener`的`actionPerformed(ActionEvent e)`的参数`e`
+
+#### 用窗口实现`ActionListener`接口
+
+```java
+package com.itheima.actionListenerDemo;
+
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+/*
+
+ */
+
+public class ActionListenerDemo3 extends JFrame implements ActionListener {
+    public ActionListenerDemo3() {
+        //设置界面的宽高
+        this.setSize(603, 680);
+        //设置界面的标题
+        this.setTitle("ActionListenerDemo3");
+        //设置界面置顶
+        this.setAlwaysOnTop(true);
+        //设置页面居中
+        this.setLocationRelativeTo(null);
+        //设置关闭模式（否则只点击窗口的关闭叉叉无法关闭，JVM仍在运行）
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+      
+
+        JButton button = new JButton("Click Me");
+        button.setBounds(200, 200, 100, 30);
+
+        button.addActionListener(this);
+        this.add(button);
+        
+          //设置界面可见
+        this.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new ActionListenerDemo3();
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        System.out.println("the button has been clicked");
+        System.out.println("直接用按钮所在类实现ActionListener接口");
+    }
+}
+
+```
+
+这里的页面类，实现了`ActionListener`接口（在该类中重写了其方法）
+
+```java
+@Override
+    public void actionPerformed(ActionEvent e) {
+        System.out.println("the button has been clicked");
+        System.out.println("直接用按钮所在类实现ActionListener接口");
+    }
+```
+
+再将自身作为参数传入
+
+```java
+button.addActionListener(this);
+```
+
+------
+
+这种方法比较适用于按钮较少、需要实现的不同效果少的情况，如果需要实现多个按钮多个效果的效果，则需要在重写的方法中写一个if判断，通过事件源来区分需要实现的效果
+
+```java
+package com.itheima.actionListenerDemo;
+
+import javax.swing.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+/*
+在该情况下，如果需要实现多个按钮多个效果的效果，怎么处理
+ */
+
+public class ActionListenerDemo3_1 extends JFrame implements ActionListener {
+
+    JButton button1 = new JButton("Click Me1");
+    JButton button2 = new JButton("Click Me2");
+
+    public ActionListenerDemo3_1() {
+        //设置界面的宽高
+        this.setSize(603, 680);
+        //设置界面的标题
+        this.setTitle("ActionListenerDemo3");
+        //设置界面置顶
+        this.setAlwaysOnTop(true);
+        //设置页面居中
+        this.setLocationRelativeTo(null);
+        //设置关闭模式（否则只点击窗口的关闭叉叉无法关闭，JVM仍在运行）
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        this.setLayout(null);
+
+        button1.setBounds(200, 200, 100, 30);
+        button1.addActionListener(this);
+        this.add(button1);
+
+        button2.setBounds(300, 200, 100, 30);
+        button2.addActionListener(this);
+        this.add(button2);
+
+        //设置界面可见
+        this.setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        new ActionListenerDemo3_1();
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == button1) {
+            System.out.println("button1 has been clicked");
+        }
+        else if(e.getSource() == button2) {
+            System.out.println("button2 has been clicked");
+        }
+    }
+}
+
+```
+
+使用`getSource()`方法获取事件源
+
+```java
+@Override
+    public void actionPerformed(ActionEvent e) {
+        if(e.getSource() == button1) {
+            System.out.println("button1 has been clicked");
+        }
+        else if(e.getSource() == button2) {
+            System.out.println("button2 has been clicked");
+        }
+    }
+```
+
+注意1：
+
+由于需要在方法中使用到`button1`和`button2`，所以需要在构造方法外声明两个按钮（否则无法在条件判断中使用，范围不够）
+
+![image-20261206164241820](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261206164241820.png)
+
+注意2：
+
+由于页面默认是[边界布局](#布局管理器)，在两个按钮的情况下，第二个按钮会覆盖前一个按钮
+
+所以要先设置
+
+```java
+this.setLayout(null);
+```
+
+
+
+##### 补充：关于空格在两个按钮下怎么判断
+
+我们已知`ActionListener`只能检测鼠标左键点击和键盘空格
+
+只有一个按钮的情况下，鼠标左键和空格都能实现按钮点击之后的响应
+
+那么两个按钮下，该怎么判断空格按下时对应的是哪一个按钮呢？
+
+答：**焦点（Focus）**机制，类似于一个选中框。之后再说
+
+### 事件监听器中的`MouseListener`
+
+这个监听器把鼠标行为拆分成四种，对应五种方法
+
+1. 移入
+2. 移出
+3. 按下
+4. 释放
+5. 点击：按下和释放
+
+#### *关于释放和点击什么时候被触发
+
+这里本人出于好奇，做了个实验
+
+| 按下位置 | 释放位置 | `mouseReleased()` 是否触发 | `mouseClicked()` 是否触发 |
+| -------- | -------- | -------------------------- | ------------------------- |
+| 按钮内   | 按钮内   | 是                         | 是                        |
+| 按钮内   | 按钮外   | 是                         | 否                        |
+| 按钮外   | 按钮内   | 否                         | 否                        |
+| 按钮外   | 按钮外   | 否                         | 否                        |
+
+结论是，
+
+- `鼠标点击`必须是在同一个按钮按下释放（中间可以移出再移入）才可以触发
+  - 例如任何窗口如果错点了关闭，不松开再移出鼠标就不会关闭页面
+- `鼠标释放`必须保证再按钮内按下，之后无论再哪里释放都可以触发
+  - 这是因为机制上，有一个东西会记录是否在按钮内按下，这决定了后续其内否收到释放的信号，也就决定了能否出发鼠标释放的事件
+
+### 事件监听器中的`KeyListener`
+
+用来监听键盘的监听器，有三种事件可以监听
+
+1. `keyPressed(KeyEvent e)`按键按下：任意按键按下都触发
+2. `keyReleased(KeyEvent e)`按键松开：任意按键松开都触发
+3. `keyTyped(KeyEvent e)`按键输入：输入一个可输入字符时触发
+
+注意，**KeyListener 只会监听当前拥有键盘焦点的组件所接收到的键盘事件。**
+
+也就是说必须先拥有焦点才能触发
+
+> 例子中不写组件只有窗口，所以一般不会有焦点问题
+
+#### 关于`keyTyped()`
+
+首先，先来看看什么是可输入字符
+
+| 类别                     | 示例           | 是否通常触发 `keyTyped()` |
+| ------------------------ | -------------- | ------------------------- |
+| 英文字母                 | A～Z、a～z     | 是                        |
+| 数字                     | 0～9           | 是                        |
+| 标点符号                 | , . ; ' [ ] 等 | 是                        |
+| 特殊字符                 | ! @ # $ % & 等 | 是                        |
+| 空格                     | Space          | 是                        |
+| 回车                     | Enter          | 通常是 `\n`               |
+| 方向键                   | ↑ ↓ ← →        | 否                        |
+| 功能键                   | F1～F12        | 否                        |
+| Shift、Ctrl、Alt         | 修饰键         | 否                        |
+| Delete、方向键等编辑按键 | Delete、←、→   | 否                        |
+
+也就是说，只有可输入字符按下时才能触发keyType
+
+#### 关于`KeyEvent e`
+
+keyevent就是按键事件，它包含了许多方法，在我们的监听器方法中可以按需调用
+
+以本次练习我们需要使用的方法为例（两个getter）
+
+> 这里的getter其实就说明了，我们获取的实际上就是keyEvent的两个成员变量，另外也是构造方法的参数
+
+```java
+@Override
+public void keyTyped(KeyEvent e) {
+    System.out.println("Key typed: " + e.getKeyChar());
+}
+
+@Override
+public void keyPressed(KeyEvent e) {
+    System.out.println("Key pressed: " + e.getKeyCode());
+}
+```
+
+##### getKeyChar()
+
+`getKeyChar()`获取的实际输入字符，只有可输入字符能被正确获取，别的按键比如shift等只能被记为`CHAR_UNDEFINED`，这是该类中的一个常量；具体表现和系统有关
+
+
+
+![image-20261206213027499](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261206213027499.png)
+
+##### getKeyCode()
+
+`getKeyCode()`获取按下按键对应的编码号，键盘上所有键都有编码，各自对应一个`keyEvent`常量
+
+![image-20261206213335754](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261206213335754.png)
+
+由于是对应具体键盘，所以没有所谓的区分大小写这种说法
+
+值得一提的是，A按键对应65，不过这个和ASCII码没有太大的关系
+
+##### *Java如何获取输入的char和code
+
+简单来说，就是系统（Win）检测，然后AWT接收消息，并把消息转化成对应的code和char，再根据这些构造KeyEvent
+
+![keyEvent的构造方法](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261206214303887.png)
+
+![image-20261206214529739](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261206214529739.png)
+
+> 第一次自己查源码捏~(￣▽￣)~*，还挺有意思的
+
+# Day17-阶段项目（下）
+
+![image-20261206215001520](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261206215001520.png)
+
+美化界面
 
