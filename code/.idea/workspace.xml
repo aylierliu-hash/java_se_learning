@@ -1,19 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="5a08e545-4032-4a26-a967-53595bf239a5" name="更改" comment="">
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/actionListenerDemo/ActionListenerDemo1.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/actionListenerDemo/ActionListenerDemo2.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/actionListenerDemo/ActionListenerDemo2_1.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/actionListenerDemo/ActionListenerDemo3.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/actionListenerDemo/ActionListenerDemo3_1.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/actionListenerDemo/MyActionListener.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/mouseListener_keyListenerDemo/KeyListenerDemo1.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/mouseListener_keyListenerDemo/Test1.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/day16-code/src/com/itheima/mouseListener_keyListenerDemo/mouseListnerDemo1.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../note/java_basic_part1.md" beforeDir="false" afterPath="$PROJECT_DIR$/../note/java_basic_part1.md" afterDir="false" />
-    </list>
+    <list default="true" id="5a08e545-4032-4a26-a967-53595bf239a5" name="更改" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
