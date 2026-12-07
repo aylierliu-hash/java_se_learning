@@ -6160,6 +6160,8 @@ public class StudentSystem {
 
 new!
 
+别名为实例初始化代码块，正确的术语是*Instance Initializer*
+
 一个类中，写在成员变量位置的代码块，执行时优于构造方法执行
 
 因此，可以把**构造方法的共性代码抽取出来方入其中**
@@ -7076,6 +7078,68 @@ new 所继承的类名或所实现的接口名 () {
 
 ![image-20260908170423315](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908170423315.png)
 
+#### 匿名内部类的结构
+
+前面在讲匿名内部类的创建时，已经讲了匿名内部类的实际结构就是一对花括号及其内部的内容
+
+但是很难意识到的是，这个花括号所划出来的范围，等价于一个普通的类最外层花括号划出来的范围，这个地方称为`“类体”`，表示一个类用来容纳类成员的区域
+
+![image-20261207194009218](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207194009218.png)
+
+也就是说，**一个普通的类中能写的，在这个匿名内部类的花括号中也能写**
+
+包括成员方法、成员变量、构造方法、甚至[构造代码块](#构造代码块)
+
+比如现在，我想创建一个arrayList，同时给这个数组赋值，赋值为1到16的int，我当时找到一种方法
+
+```java
+ArrayList<Integer> correctPuzzelsLocation = new ArrayList<Integer>(){{
+        add(1);add(2);add(3);add(4);
+        add(5);add(6);add(7);add(8);
+        add(9);add(10);add(11);add(12);
+        add(13);add(14);add(15);add(16);
+    }};
+```
+
+这里相当于是什么呢？
+
+和一般的创建数组不一样。一般情况下就是调用构造方法创建个对象就行了（如下）
+
+```java
+ArrayList<Integer> puzzelsLocation = new ArrayList<>();
+```
+
+但是我们这里，[虽然理论上也调用了构造方法](#*补充说明匿名内部类的创建原理)，但是是用于创建一个继承了arrayList的*匿名内部类*的对象，在这个匿名内部类里，有如下这个[实例初始化代码块](#构造代码块)
+
+```java
+{
+        add(1);add(2);add(3);add(4);
+        add(5);add(6);add(7);add(8);
+        add(9);add(10);add(11);add(12);
+        add(13);add(14);add(15);add(16);
+    }
+```
+
+而我们的实例初始化代码块（或者构造代码块），在对象创建时，自动执行（优先于构造方法），又由于`add()`这个方法是这个匿名内部类对象从其基类（arrayList）继承下来的方法，所以，在这个匿名内部类对象的实例初始化代码块中，可以调用add()方法，相当于
+
+```
+this.add(number)
+```
+
+> 至于这里匿名内部类对象的实例初始化代码块为什么能调用方法，方法一般不都是在别的方法或者main()方法中调用的吗？这又是关于[上下文](#上下文Context)的问题了
+
+最后补充说明，这种初始化方法一般称为**双括号初始化（Double Brace Initialization）**
+
+#### 上下文Context
+
+> 不知道放在哪里，就顺着内容放在这里好了
+
+上下文可以简单理解为“环境”，同一个环境下的东西相互之间可以访问，不同环境的则不能
+
+
+
+
+
 #### 匿名内部类的使用
 
 基本上，在任何可以填入**类或者类的实例对象**的地方都可以使用
@@ -7089,6 +7153,16 @@ new 所继承的类名或所实现的接口名 () {
 ![匿名内部类的使用](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260909172149963.png)
 
 除此之外，一次性的场景还有接口的一次性实现类的情况，见作业
+
+#### *补充说明匿名内部类的创建原理
+
+神奇的是，匿名内部类的创建是通过**无参的构造函数**来创建的
+
+如果是通过一个类创建匿名内部类，则通过调用该类的构造方法创建
+
+至于通过接口，则Java编译器会自动创建一个实现类，再基于此创建这个类的对象，也就是说这个实现类就是被创建的匿名内部类
+
+![image-20261207221442074](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207221442074.png)
 
 #### 匿名内部类作业
 
@@ -7875,5 +7949,243 @@ public void keyPressed(KeyEvent e) {
 
 ![image-20261206215001520](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261206215001520.png)
 
-美化界面
+## 美化界面
 
+### 设置背景
+
+先设置背景，注意对于窗口添加图片时，先添加的图片会覆盖后添加的图片
+
+```java
+    private void initImage() {
+        //关闭布局管理器
+        this.setLayout(null);
+
+        //随机图片
+        randomizePuzzel();
+
+        //添加背景图片
+        //注意，图片加载的时候，先加载的图片在前，后添加的图片会被前加载的图片覆盖
+        JLabel backgroundLabel = new JLabel(new ImageIcon("D:\\java_course\\java_se_learning\\code\\day16-code\\image\\background.png"));
+        backgroundLabel.setBounds(40, 40, 508, 560);
+        this.getContentPane().add(backgroundLabel);
+    }
+```
+
+### 设置图片边框
+
+使用`setBorder(Border border)`，为图片设置边框，需要传入一个`Border`类型的对象，这个对象的创建有两种方法
+
+- 直接`new`对象创建
+- 通过`BorderFactory`创建：
+  - 也就是所谓的工厂模式，简单来说就是先去缓存里找找有没有可以重复利用的，不一开始就创建对象
+  - 它通过调用其创建方法创建边框并返回给setBorder()
+    - ![image-20261207102051140](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207102051140.png)
+
+教程中演示的是直接`new`创建，使用的是老式的一种边框BevelBorder，见下方小结
+
+#### BevelBorder
+
+老款，通过明暗两种颜色制造立体感的边框，常见于早期 Windows 风格的界面。
+
+主要有两种效果，在类中有设置常量
+
+![image-20261207101241075](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207101241075.png)
+
+不过更现代一点的创建方法是
+
+![image-20261207102432858](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207102432858.png)
+
+#### 现代边框
+
+| 方法                   | 效果                       |
+| ---------------------- | -------------------------- |
+| `createLineBorder()`   | 实线边框                   |
+| `createEtchedBorder()` | 凹凸边框                   |
+| `createTitledBorder()` | 带标题的边框               |
+| `createEmptyBorder()`  | 空白边框（用于留出内边距） |
+
+这里暂不详细展开
+
+#### 相对路径（简化路径）
+
+在实际开发中一般写相对路径，基于以下两个原因：
+
+1. 绝对路径太长
+2. 绝对路径会因设备的变化而变化，不利软件的迁移
+
+相对路径是以**工作目录**为起点的，也就是“**工作目录+相对路径=绝对路径**”
+
+可以通过以下方式确定工作目录的位置
+
+```java
+System.out.println(System.getProperty("user.dir"));
+```
+
+![相对路径的书写格式](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207123551846.png)
+
+这里的相对路径就是myproject所在的目录
+
+------
+
+而我们这里，工作目录位置是D:\java_course\java_se_learning\code
+
+所以相对路径写为"day16-code\\image\\background.png"时
+
+实际上查找的就是D:\java_course\java_se_learning\code\day16-code\\image\\background.png
+
+## 上下左右移动
+
+在`keyRelease()`中写，如果在按下的方法中写，则如果按下不松就会已知调用
+
+出于各种原因，设置了以下三个全局变量
+
+```java
+    //记录打乱后的拼图的位置
+    ArrayList<Integer> puzzelsLocation = new ArrayList<>();
+    //记录空格的位置
+    int blankLocation = 0;
+    //记录空格的编号
+    final int BLANK_NUM = 16;
+```
+
+补充了索引和图片编码之间的双向查找的方法
+
+```java
+	//用图片编号寻找拼图位置
+    private int findPicLocation(int picNum) {
+        return puzzelsLocation.indexOf(picNum);
+    }
+    //用位置寻找图片编号
+    private int findPicNum(int picLocation) {
+        return puzzelsLocation.get(picLocation);
+    }
+```
+
+------
+
+然后在`keyRelease()`中书写代码
+
+> 课程使用的是二维数组，且没有给各个if分支抽象出一个方法
+
+```java
+@Override
+    public void keyReleased(KeyEvent e) {
+        //左37 上38 右39 下40
+        int moveCode = e.getKeyCode();
+
+        if(moveCode == 37){//左方向键
+            //判断空格是否在最右边，在最右边则不动
+            if((blankLocation+1) % 4 == 0) {
+                System.out.println("空格在最右边，不动");
+                return;
+            }
+
+            movePic(1);
+
+
+        } else if (moveCode == 38){//上方向键
+            //判断空格是否在最下边，在最下边则不动
+            if(blankLocation >= 12) {
+                System.out.println("空格在最下边，不动");
+                return;
+            }
+            movePic(4);
+
+        } else if (moveCode == 39){//右方向键
+            //判断空格是否在最左边，在最左边则不动
+            if(blankLocation % 4 == 0) {
+                System.out.println("空格在最左边，不动");
+                return;
+            }
+            movePic(-1);
+
+        } else if (moveCode == 40){//下方向键
+            //判断空格是否在最上边，在最上边则不动
+            if(blankLocation <= 3) {
+                System.out.println("空格在最上边，不动");
+                return;
+            }
+            movePic(-4);
+
+        }
+        //重新放置图片
+        placePuzzel();
+    }
+
+    public void movePic(int targetLocation) {
+        //通过方法找到被移动的拼图的编号
+        int movePicNum = findPicNum(blankLocation + targetLocation) ;
+        //交换空格和对应拼图位置
+        puzzelsLocation.set(blankLocation, movePicNum);
+        puzzelsLocation.set(blankLocation + targetLocation, BLANK_NUM);
+        //更新空格位置！！！！
+        blankLocation = blankLocation + targetLocation;
+
+
+    }
+```
+
+我把查找和移动的部分抽取出来做成一个`movePic()`的方法，至于移动多少看具体是什么方向。至于边界判断，这实在是没法抽了
+
+注意点
+
+1. 对于全局变量，要记得更新，以及有些能用全局变量替代的变量就不用再创建一次了
+
+2. 移动相当于重新加载了窗口所以需要对放置拼图的方法`placePuzzel()`做些修改，包括移出原先的组件、重新加载背景图和刷新界面
+
+   ![image-20261207150445651](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207150445651.png)
+
+## 查看完整图片的功能
+
+要求按住A不松时，显示完整图片
+
+由于是按住不送，所以在`keyPressed(KeyEvent e)`中添加判断逻辑，别忘了加载背景
+
+```java
+@Override
+public void keyPressed(KeyEvent e) {
+    //按A键不松，显示完整图片
+    if(e.getKeyCode() == 65){
+        this.getContentPane().removeAll();
+
+
+        JLabel label = new JLabel(new ImageIcon(path + "\\all.jpg"));
+        label.setBounds(83, 134, 420, 420);
+        this.getContentPane().add(label);
+
+        JLabel backgroundLabel = new JLabel(new ImageIcon("day16-code\\image\\background.png"));
+        backgroundLabel.setBounds(40, 40, 508, 560);
+        this.getContentPane().add(backgroundLabel);
+
+        this.getContentPane().repaint();
+    }
+}
+```
+
+另外显示完全的图片之后，还需要还原原来的游戏进度，所以需要在松开时重新按原进度摆放图片
+
+![image-20261207160525563](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207160525563.png)
+
+## 作弊方法
+
+按下w之后直接完成拼图，在keyRelease()中写
+
+![image-20261207160632020](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261207160632020.png)
+
+## 判断胜利
+
+简单来说，就是判断图片位置数组中存储的数字顺序是否正确，然后显示一个胜利图标，最后结束游戏就可以
+
+### 数组添加数字及初始化的时候赋值
+
+首先我们来创建一个正确顺序的数组作为比较，这里就涉及了一个arraylist的初始化赋值
+
+可以这样相当于
+
+
+
+
+
+冗余方法
+
+游戏结束

@@ -1,11 +1,30 @@
 package com.itheima.ui;
 
 import javax.swing.*;
+import javax.swing.border.BevelBorder;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.ArrayList;
 
 import static java.util.Collections.shuffle;
 
-public class GameJFrame extends JFrame{
+public class GameJFrame extends JFrame implements KeyListener {
+
+    //记录打乱后的拼图的位置
+    ArrayList<Integer> puzzelsLocation = new ArrayList<>();
+    //记录一个正确的拼图位置
+    ArrayList<Integer> correctPuzzelsLocation = new ArrayList<Integer>(){{
+        add(1);add(2);add(3);add(4);
+        add(5);add(6);add(7);add(8);
+        add(9);add(10);add(11);add(12);
+        add(13);add(14);add(15);add(16);
+    }};
+    //记录空格的位置
+    int blankLocation = 0;
+    //记录空格的编号
+    final int BLANK_NUM = 16;
+    //图片路径
+    String path = "day16-code\\image\\animal\\animal3\\";
     public GameJFrame() {
         //初始化界面
         initJFrame();
@@ -21,43 +40,74 @@ public class GameJFrame extends JFrame{
 
     }
 
-    private void initImage() {
-        //关闭布局管理器
-        this.setLayout(null);
+    //用图片编号寻找拼图位置
+    private int findPicLocation(int picNum) {
+        return puzzelsLocation.indexOf(picNum);
+    }
+    //用位置寻找图片编号
+    private int findPicNum(int picLocation) {
+        return puzzelsLocation.get(picLocation);
+    }
 
+    private void initImage() {
+        //随机图片
         randomizePuzzel();
+
     }
 
     //随机图片
     private void randomizePuzzel() {
-        ArrayList<Integer> picList = new ArrayList<>();
-        for (int i = 0; i < 16; i++) {
-            picList.add(i);
+        for (int i = 1; i < 17; i++) {
+            puzzelsLocation.add(i);
         }
-        shuffle(picList);
+        shuffle(puzzelsLocation);//打乱图片顺序
+        //将打乱后的图片顺序复制到puzzelsLocation中
+        //在此处就记录好空格的位置
+        blankLocation = findPicLocation(16);
+//        System.out.println(blankLocation);
 
-        placePuzzel(picList);
+        placePuzzel();
     }
 
     //重置图片
     private void resetPuzzel() {
-        ArrayList<Integer> picList = new ArrayList<>();
-        for (int i = 0; i < 16; i++) {
-            picList.add(i);
-        }
+        puzzelsLocation.clear();
+        puzzelsLocation.addAll(correctPuzzelsLocation);
 
-        placePuzzel(picList);
+        blankLocation = 15;
+
     }
 
     //放置图片，辅助随机打乱和重置图片方法
-    private void placePuzzel(ArrayList<Integer> picList) {
+    private void placePuzzel() {
+        //移除所有组件
+        this.getContentPane().removeAll();
+
+        if(isWin()){
+            JLabel winLabel = new JLabel(new ImageIcon("day16-code\\image\\win.png"));
+            winLabel.setBounds(203, 283, 197, 73);
+            this.getContentPane().add(winLabel);
+        }
 
         for (int i = 0; i < 16; i++) {
-            int picNum = picList.get(i);
-            JLabel label = new JLabel(new ImageIcon("D:\\java_course\\java_se_learning\\code\\day16-code\\image\\animal\\animal3\\" + (picNum + 1) + ".jpg"));
-            label.setBounds(i%4*105, i/4*105, 105, 105);
+            int picNum = puzzelsLocation.get(i);
+            JLabel label = new JLabel(new ImageIcon(path + picNum + ".jpg"));
+            label.setBounds(i%4*105+83, i/4*105+134, 105, 105);
+            label.setBorder(BorderFactory.createBevelBorder(BevelBorder.LOWERED));
             this.getContentPane().add(label);
         }
+
+        //添加背景图片
+        //注意，图片加载的时候，先加载的图片在前，后添加的图片会被前加载的图片覆盖
+        //另外注意，拼图发生移动时需要重新加载，背景图片也需要重新加载
+        JLabel backgroundLabel = new JLabel(new ImageIcon("day16-code\\image\\background.png"));
+        backgroundLabel.setBounds(40, 40, 508, 560);
+        this.getContentPane().add(backgroundLabel);
+
+
+
+        //刷新界面
+        this.getContentPane().repaint();
     }
 
     private void initJMenuBar() {
@@ -99,5 +149,104 @@ public class GameJFrame extends JFrame{
         this.setLocationRelativeTo(null);
         //设置关闭模式（否则只点击窗口的关闭叉叉无法关闭，JVM仍在运行）
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        //关闭布局管理器
+        this.setLayout(null);
+
+        this.addKeyListener(this);
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+        //按A键不松，显示完整图片
+        if(e.getKeyCode() == 65){
+            this.getContentPane().removeAll();
+
+
+            JLabel label = new JLabel(new ImageIcon(path + "\\all.jpg"));
+            label.setBounds(83, 134, 420, 420);
+            this.getContentPane().add(label);
+
+            JLabel backgroundLabel = new JLabel(new ImageIcon("day16-code\\image\\background.png"));
+            backgroundLabel.setBounds(40, 40, 508, 560);
+            this.getContentPane().add(backgroundLabel);
+
+            this.getContentPane().repaint();
+        }
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+        if(isWin()){
+            return;
+        }
+        //左37 上38 右39 下40
+        int moveCode = e.getKeyCode();
+
+        if(moveCode == 37){//左方向键
+            //判断空格是否在最右边，在最右边则不动
+            if((blankLocation+1) % 4 == 0) {
+                System.out.println("空格在最右边，不动");
+                return;
+            }
+
+            movePic(1);
+
+
+        } else if (moveCode == 38){//上方向键
+            //判断空格是否在最下边，在最下边则不动
+            if(blankLocation >= 12) {
+                System.out.println("空格在最下边，不动");
+                return;
+            }
+            movePic(4);
+
+        } else if (moveCode == 39){//右方向键
+            //判断空格是否在最左边，在最左边则不动
+            if(blankLocation % 4 == 0) {
+                System.out.println("空格在最左边，不动");
+                return;
+            }
+            movePic(-1);
+
+        } else if (moveCode == 40){//下方向键
+            //判断空格是否在最上边，在最上边则不动
+            if(blankLocation <= 3) {
+                System.out.println("空格在最上边，不动");
+                return;
+            }
+            movePic(-4);
+
+        }else if (moveCode == 65){//A键松开，恢复原来的进度
+
+        }else if(moveCode == 87){//W键松开，重置图片
+            resetPuzzel();
+        }
+        else{
+            return;
+        }
+        //重新放置图片
+        placePuzzel();
+    }
+
+    public void movePic(int targetLocation) {
+        //通过方法找到被移动的拼图的编号
+        int movePicNum = findPicNum(blankLocation + targetLocation) ;
+        //交换空格和对应拼图位置
+        puzzelsLocation.set(blankLocation, movePicNum);
+        puzzelsLocation.set(blankLocation + targetLocation, BLANK_NUM);
+        //更新空格位置！！！！
+        blankLocation = blankLocation + targetLocation;
+
+
+    }
+
+    //判断是否胜利
+    public boolean isWin() {
+        return puzzelsLocation.equals(correctPuzzelsLocation);
     }
 }

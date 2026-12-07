@@ -8,6 +8,9 @@ public class Test {
                 System.out.println("new Swimming");
             }
         };
+        //等价于
+        SwimImp swimImp = new SwimImp();
+        swimImp.swim();
 
         new Animal() {
             @Override
@@ -15,5 +18,8 @@ public class Test {
                 System.out.println("new Animal");
             }
         };
+        //等价于
+        NewAnimal newAnimal = new NewAnimal();
+        newAnimal.eat();
     }
 }
