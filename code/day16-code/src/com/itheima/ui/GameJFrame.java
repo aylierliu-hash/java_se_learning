@@ -2,29 +2,36 @@ package com.itheima.ui;
 
 import javax.swing.*;
 import javax.swing.border.BevelBorder;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
+import java.util.List;
 
 import static java.util.Collections.shuffle;
 
-public class GameJFrame extends JFrame implements KeyListener {
+public class GameJFrame extends JFrame implements KeyListener, ActionListener {
 
     //记录打乱后的拼图的位置
     ArrayList<Integer> puzzelsLocation = new ArrayList<>();
     //记录一个正确的拼图位置
-    ArrayList<Integer> correctPuzzelsLocation = new ArrayList<Integer>(){{
-        add(1);add(2);add(3);add(4);
-        add(5);add(6);add(7);add(8);
-        add(9);add(10);add(11);add(12);
-        add(13);add(14);add(15);add(16);
-    }};
+    ArrayList<Integer> correctPuzzelsLocation = new ArrayList<>(List.of(1, 2, 3, 4, 5, 6, 7, 8,
+                    9, 10, 11, 12, 13, 14, 15, 16));
     //记录空格的位置
     int blankLocation = 0;
     //记录空格的编号
     final int BLANK_NUM = 16;
     //图片路径
     String path = "day16-code\\image\\animal\\animal3\\";
+    //记录步数
+    int stepCount = 0;
+    //创建功能菜单项
+    JMenuItem replayItem = new JMenuItem("新游戏");
+    JMenuItem reLoginItem = new JMenuItem("重新登录");
+    JMenuItem closeItem = new JMenuItem("关闭游戏");
+
+    JMenuItem aboutItem = new JMenuItem("公众号");
     public GameJFrame() {
         //初始化界面
         initJFrame();
@@ -57,9 +64,15 @@ public class GameJFrame extends JFrame implements KeyListener {
 
     //随机图片
     private void randomizePuzzel() {
-        for (int i = 1; i < 17; i++) {
-            puzzelsLocation.add(i);
-        }
+        //注意每次重新游戏，需要清空puzzelsLocation
+        puzzelsLocation.clear();
+
+//        for (int i = 1; i < 17; i++) {
+//            puzzelsLocation.add(i);
+//        }
+        //改进填充原始数字的方法
+        puzzelsLocation.addAll(correctPuzzelsLocation);
+
         shuffle(puzzelsLocation);//打乱图片顺序
         //将打乱后的图片顺序复制到puzzelsLocation中
         //在此处就记录好空格的位置
@@ -89,6 +102,11 @@ public class GameJFrame extends JFrame implements KeyListener {
             this.getContentPane().add(winLabel);
         }
 
+        //记录步数
+        JLabel stepLabel = new JLabel("步数：" + stepCount);
+        stepLabel.setBounds(50, 30, 100, 20);
+        this.getContentPane().add(stepLabel);
+
         for (int i = 0; i < 16; i++) {
             int picNum = puzzelsLocation.get(i);
             JLabel label = new JLabel(new ImageIcon(path + picNum + ".jpg"));
@@ -116,19 +134,20 @@ public class GameJFrame extends JFrame implements KeyListener {
         //创建功能菜单
         JMenu functionMenu = new JMenu("功能");
         JMenu aboutMenu = new JMenu("关于我们");
-        //创建功能菜单项
-        JMenuItem replayItem = new JMenuItem("新游戏");
-        JMenuItem reLoginItem = new JMenuItem("重新登录");
-        JMenuItem closeItem = new JMenuItem("关闭游戏");
 
-        JMenuItem accountItem = new JMenuItem("公众号");
 
         //将菜单项添加到对应菜单中
         functionMenu.add(replayItem);
         functionMenu.add(reLoginItem);
         functionMenu.add(closeItem);
 
-        aboutMenu.add(accountItem);
+        aboutMenu.add(aboutItem);
+
+        //给各个条目绑定事件
+        replayItem.addActionListener(this);
+        reLoginItem.addActionListener(this);
+        closeItem.addActionListener(this);
+        aboutItem.addActionListener(this);
 
         //将菜单添加到菜单栏中
         menuBar.add(functionMenu);
@@ -242,6 +261,9 @@ public class GameJFrame extends JFrame implements KeyListener {
         //更新空格位置！！！！
         blankLocation = blankLocation + targetLocation;
 
+        //步数加一
+        stepCount++;
+
 
     }
 
@@ -249,4 +271,41 @@ public class GameJFrame extends JFrame implements KeyListener {
     public boolean isWin() {
         return puzzelsLocation.equals(correctPuzzelsLocation);
     }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        Object source = e.getSource();
+        if(source == replayItem) {
+            System.out.println("重新游戏");
+            stepCount = 0;
+            randomizePuzzel();
+        } else if (source == reLoginItem) {
+            System.out.println("重新登录");
+            //关闭当前游戏界面
+            this.setVisible(false);
+            new LoginJFrame();
+
+        } else if (source == closeItem) {
+            System.out.println("关闭游戏");
+            System.exit(0);
+        } else if (source == aboutItem) {
+            System.out.println("公众号");
+
+            //创建弹窗对象
+            JDialog jDialog = new JDialog();
+            //创建关于图片标签
+            JLabel aboutLabel = new JLabel(new ImageIcon("day16-code\\image\\about.png"));
+            aboutLabel.setBounds(0, 0, 258, 258);
+            //将关于图片标签添加到弹窗中
+            jDialog.getContentPane().add(aboutLabel);
+            //设置弹窗的大小
+            jDialog.setSize(344, 344);
+            jDialog.setAlwaysOnTop(true);
+            jDialog.setLocationRelativeTo(null);
+            //弹窗不关闭，无法操作其他界面
+            jDialog.setModal(true);
+            jDialog.setVisible(true);
+        }
+    }
+
 }

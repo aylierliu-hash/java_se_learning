@@ -1267,7 +1267,7 @@ p.s.这一章没有作业
 
 ## String
 
-- java.lang.String，是 Java 的核心包，使用时不用导包
+- Java.lang.String，是 Java 的核心包，使用时不用导包
 
 - 代表所有 Java 程序中的字符串文字
 
@@ -1389,7 +1389,7 @@ public class Test {
 
 ### 字符串的内存
 
- ####  直接赋值的字符串的内存
+#### 直接赋值的字符串的内存
 
 直接赋值方式创建的字符串，会放在`StringTable(串池)`中![直接赋值的字符串的内存](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260708162102925.png)
 
@@ -1411,7 +1411,7 @@ sb.append("abc")
 
 不存在复用，相对浪费内存，建议使用第一种方法
 
-###  `String`的常用方法
+### `String`的常用方法
 
 #### `String`的比较
 
@@ -2079,7 +2079,7 @@ public class StringBuilderDemo5 {
    sb.toString().equals(str)
    ```
 
-   
+
 
 2. `boolean`的返回值可以使用`三元不等式`实现输出语句的优化
 
@@ -2096,7 +2096,7 @@ public class StringBuilderDemo5 {
    String result = new StringBuilder().append(str).reverse.toString().equals(str);
    ```
 
-   
+
 
 ------
 
@@ -2258,7 +2258,7 @@ public class test {
 - **数值常量折叠（Constant Folding）**
   和字符串一样，纯数字的加减乘除在编译期就算好了。
 
-  java
+  Java
 
   ```java
   int a = 10 + 20 + 30; 
@@ -2270,7 +2270,7 @@ public class test {
 - **常量变量折叠**
   如果变量被 `final` 修饰且初始化为字面量，也会被视为常量进行折叠。
 
-  java
+  Java
 
   ```java
   final int X = 10;
@@ -2283,7 +2283,7 @@ public class test {
 - **条件编译（死代码消除）**
   如果 `if` 语句的条件在编译期就能确定为 `true` 或 `false`，编译器会直接去掉不执行的代码块。
 
-  java
+  Java
 
   ```java
   if (true) {
@@ -2853,7 +2853,7 @@ public class Test4 {
    (char) (random.nextInt(10) + '0')
    ```
 
-   
+
 
 ### 统计英文和数字个数
 
@@ -3197,8 +3197,6 @@ public class ArrayListDemo2_1 {
 }
 
 ```
-
-
 
 
 
@@ -3963,7 +3961,7 @@ public class StudentSystem {
                }
    ```
 
-   
+
 
    1. 停止虚拟机只在严重错误或者图形界面程序需要退出的地方才设置
 
@@ -3995,7 +3993,7 @@ public class StudentSystem {
    if(index == -1)
    ```
 
-   
+
 
 ## 作业
 
@@ -4388,7 +4386,6 @@ private static String generateCode1() {
 
 
 
-
 ### static的内存图
 
 
@@ -4446,7 +4443,7 @@ graph TB
 
 这里补充说明一下
 
-首先，JVM是由C/C++编写的，用来解释执行经过java编译器也就是javac编译之后的字节码文件的
+首先，JVM是由C/C++编写的，用来解释执行经过Java编译器也就是javac编译之后的字节码文件的
 
 那么本地方法栈该怎么理解呢？可以和JVM的栈进行类比
 
@@ -4798,7 +4795,7 @@ Java只支持单继承，不支持多继承，但支持多层继承
 
 构造方法的定义就是要和类名一样，继承下来违反了定义
 
-> 一般一个java文件中只能有一个类，这是规范写法
+> 一般一个Java文件中只能有一个类，这是规范写法
 >
 > 实际上可以有多个类，但是只能有一个public类
 
@@ -4987,7 +4984,6 @@ public class Empty {
   Animal a = new Dog();
   a.eat(); // 编译时不确定，运行时通过虚表查到 a 实际是 Dog，执行 Dog.eat。
   ```
-
 
 
 
@@ -6406,7 +6402,7 @@ public class Sheep extends  Animal{
 }
 ```
 
-###  抽象的意义
+### 抽象的意义
 
 在于统一标准，便于写统一基类的各个子类的各个程序员了解编写规则
 
@@ -7062,7 +7058,7 @@ new 所继承的类名或所实现的接口名 () {
 
 ![image-20260908172254679](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908172254679.png)
 
-通过反编译可以还原回java代码
+通过反编译可以还原回Java代码
 
 ![image-20260908173730264](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260908173730264.png)
 
@@ -7136,9 +7132,66 @@ this.add(number)
 
 上下文可以简单理解为“环境”，同一个环境下的东西相互之间可以访问，不同环境的则不能
 
+主要需要了解的上下文有两个：
 
+- 静态上下文
+- 实例上下文
 
+其实就是两个的环境；单向通畅
 
+“实例方法可以直接调用静态方法，而静态方法调用实例方法时，必须通过具体的对象”
+
+> 比如`main()`方法，理论上也是静态方法，在其中只要通过创建实例对象，就能调用实例方法
+
+##### 实例上下文Instance Context
+
+实例方法只能在实例上下文中**直接**调用
+
+实例上下文包括：
+
+- 实例初始化器（实例初始化代码块）
+- 实例方法
+- 构造方法
+
+也就是所有和实例有联系的地方，也算是所有和this与super相关的地方
+
+------
+
+再回到之前的问题，为什么以下的代码可以正常运行？
+
+```java
+ArrayList<Integer> correctPuzzelsLocation = new ArrayList<Integer>(){{
+        add(1);add(2);add(3);add(4);
+        add(5);add(6);add(7);add(8);
+        add(9);add(10);add(11);add(12);
+        add(13);add(14);add(15);add(16);
+    }};
+```
+
+因为在这个继承了arraylist的匿名内部类中，我们设置了这个实例初始化代码块
+
+```java
+{
+        add(1);add(2);add(3);add(4);
+        add(5);add(6);add(7);add(8);
+        add(9);add(10);add(11);add(12);
+        add(13);add(14);add(15);add(16);
+    }
+```
+
+而实例初始化代码块是实例的上下文，可以调用实例方法
+
+##### 静态上下文Static Context
+
+- 静态初始化器（[静态初始化代码](#静态代码块)）
+- 静态方法
+- 静态字段初始化表达式（？）
+
+##### 类体Class Body
+
+指的是类中区域
+
+和上下文是不同的视角
 
 #### 匿名内部类的使用
 
@@ -7203,7 +7256,7 @@ GUI（Graphic User Interface）图形化用户界面
   - 其顶层基类是``Component`，其中有长宽高等组件的共有属性
 
 - JMenuBar：菜单栏
-- JLabel：文字和图片的容器（这个类似于html的标签）
+- JLabel：文字和图片的容器（这个类似于HTML的标签）
 
 ![image-20260913083254598](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260913083254598.png)  
 
@@ -8027,11 +8080,11 @@ System.out.println(System.getProperty("user.dir"));
 
 ------
 
-而我们这里，工作目录位置是D:\java_course\java_se_learning\code
+而我们这里，工作目录位置是D:\Java_course\Java_se_learning\code
 
 所以相对路径写为"day16-code\\image\\background.png"时
 
-实际上查找的就是D:\java_course\java_se_learning\code\day16-code\\image\\background.png
+实际上查找的就是D:\Java_course\Java_se_learning\code\day16-code\\image\\background.png
 
 ## 上下左右移动
 
@@ -8180,12 +8233,61 @@ public void keyPressed(KeyEvent e) {
 
 首先我们来创建一个正确顺序的数组作为比较，这里就涉及了一个arraylist的初始化赋值
 
+```java
+ArrayList<Integer> correctPuzzelsLocation = new ArrayList<Integer>(){{
+        add(1);add(2);add(3);add(4);
+        add(5);add(6);add(7);add(8);
+        add(9);add(10);add(11);add(12);
+        add(13);add(14);add(15);add(16);
+    }};
+```
+
 可以这样相当于
 
+```java
+ArrayList<Integer> correctPuzzelsLocation =
+        new ArrayList<>(List.of(1, 2, 3, 4, 5, 6, 7, 8,
+                                9, 10, 11, 12, 13, 14, 15, 16));
+```
 
+因为`ArrayList`存在一个有参构造，可以通过传入集合对象创建其实例对象
 
+![image-20261209164810272](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261209164810272.png)
 
+### 冗余问题
 
-冗余方法
+对图片初始化方法`initImage()`的理解有偏差，图片初始化并不是页面初始化时只使用一次就结束，而是每次需要重新加载图片的时候，就应该使用。
 
-游戏结束
+不过这里不做修改了
+
+### 游戏结束设置
+
+```java
+//判断是否胜利
+public boolean isWin() {
+    return puzzelsLocation.equals(correctPuzzelsLocation);
+}
+```
+
+多设置一个全局常量数组，比较当前位置和正确位置是否相符，
+
+![image-20261209182828738](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261209182828738.png)
+
+在放置图片的方法中增加判断是否成功的情况，然后添加胜利图片并把拼图再次展示出来
+
+同时注意，在胜利时，要停止游戏，不太能再移动，所以在键盘监听器中增加游戏结束停止的逻辑
+
+![image-20261209183325224](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261209183325224.png)
+
+所以，之后的按键反应都会被判断胜利的if条件分支return出去
+
+## 记录步数
+
+设置一个部署计数全局变量
+
+这里和教程不太一样，由于我的移动图片这一步额外整合成了一个方法，所以在这个方法了设置步数自增就行
+
+## 重新开始
+
+注意全局变量
+
