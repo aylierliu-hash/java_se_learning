@@ -8,6 +8,7 @@ import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 import static java.util.Collections.shuffle;
 
@@ -23,16 +24,23 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
     //记录空格的编号
     final int BLANK_NUM = 16;
     //图片路径
-    String path = "day16-code\\image\\animal\\animal3\\";
+    String path = "image\\animal\\animal3\\";
     //记录步数
     int stepCount = 0;
     //创建功能菜单项
-    JMenuItem replayItem = new JMenuItem("新游戏");
+    //其中更换图片为菜单，因为其下还有选项
+    JMenu changImage = new JMenu("更换图片");
+    JMenuItem replayItem = new JMenuItem("重新游戏");
     JMenuItem reLoginItem = new JMenuItem("重新登录");
     JMenuItem closeItem = new JMenuItem("关闭游戏");
-
     JMenuItem aboutItem = new JMenuItem("公众号");
+    //创建更换图片的菜单项
+    JMenuItem scenery = new JMenuItem("风景");
+    JMenuItem animal = new JMenuItem("动物");
+    JMenuItem sport = new JMenuItem("运动");
+
     public GameJFrame() {
+        System.out.println(System.getProperty("user.dir"));
         //初始化界面
         initJFrame();
 
@@ -97,7 +105,7 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
         this.getContentPane().removeAll();
 
         if(isWin()){
-            JLabel winLabel = new JLabel(new ImageIcon("day16-code\\image\\win.png"));
+            JLabel winLabel = new JLabel(new ImageIcon("image\\win.png"));
             winLabel.setBounds(203, 283, 197, 73);
             this.getContentPane().add(winLabel);
         }
@@ -118,7 +126,7 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
         //添加背景图片
         //注意，图片加载的时候，先加载的图片在前，后添加的图片会被前加载的图片覆盖
         //另外注意，拼图发生移动时需要重新加载，背景图片也需要重新加载
-        JLabel backgroundLabel = new JLabel(new ImageIcon("day16-code\\image\\background.png"));
+        JLabel backgroundLabel = new JLabel(new ImageIcon("image\\background.png"));
         backgroundLabel.setBounds(40, 40, 508, 560);
         this.getContentPane().add(backgroundLabel);
 
@@ -137,17 +145,28 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
 
 
         //将菜单项添加到对应菜单中
+        functionMenu.add(changImage);
         functionMenu.add(replayItem);
         functionMenu.add(reLoginItem);
         functionMenu.add(closeItem);
 
         aboutMenu.add(aboutItem);
 
+        //把更换图片的下级菜单项添加到更换图片菜单项中
+        changImage.add(scenery);
+        changImage.add(animal);
+        changImage.add(sport);
+
         //给各个条目绑定事件
         replayItem.addActionListener(this);
         reLoginItem.addActionListener(this);
         closeItem.addActionListener(this);
         aboutItem.addActionListener(this);
+
+        scenery.addActionListener(this);
+        animal.addActionListener(this);
+        sport.addActionListener(this);
+
 
         //将菜单添加到菜单栏中
         menuBar.add(functionMenu);
@@ -190,7 +209,7 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
             label.setBounds(83, 134, 420, 420);
             this.getContentPane().add(label);
 
-            JLabel backgroundLabel = new JLabel(new ImageIcon("day16-code\\image\\background.png"));
+            JLabel backgroundLabel = new JLabel(new ImageIcon("image\\background.png"));
             backgroundLabel.setBounds(40, 40, 508, 560);
             this.getContentPane().add(backgroundLabel);
 
@@ -275,20 +294,24 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         Object source = e.getSource();
+        //随机数字
+        Random random = new Random();
         if(source == replayItem) {
             System.out.println("重新游戏");
             stepCount = 0;
             randomizePuzzel();
-        } else if (source == reLoginItem) {
+        }
+        else if (source == reLoginItem) {
             System.out.println("重新登录");
             //关闭当前游戏界面
             this.setVisible(false);
-            new LoginJFrame();
+            new LoginJFrame(this);
 
         } else if (source == closeItem) {
             System.out.println("关闭游戏");
             System.exit(0);
-        } else if (source == aboutItem) {
+        }
+        else if (source == aboutItem) {
             System.out.println("公众号");
 
             //创建弹窗对象
@@ -305,6 +328,23 @@ public class GameJFrame extends JFrame implements KeyListener, ActionListener {
             //弹窗不关闭，无法操作其他界面
             jDialog.setModal(true);
             jDialog.setVisible(true);
+        }
+        else if (source == scenery) {
+            System.out.println("更换为风景图片");
+            path = "image\\scenery\\scenery1\\";
+            stepCount = 0;
+            randomizePuzzel();
+        }
+        else if (source == animal) {
+            System.out.println("更换为动物图片");
+            path = "image\\animal\\animal" + (random.nextInt(8) + 1) + "\\";
+            stepCount = 0;
+            randomizePuzzel();
+        } else if (source == sport) {
+            System.out.println("更换为运动图片");
+            stepCount = 0;
+            path = "image\\sport\\sport" + (random.nextInt(10) + 1) + "\\";
+            randomizePuzzel();
         }
     }
 

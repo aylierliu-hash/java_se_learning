@@ -8008,6 +8008,8 @@ public void keyPressed(KeyEvent e) {
 
 先设置背景，注意对于窗口添加图片时，先添加的图片会覆盖后添加的图片
 
+![image-20261210125322228](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261210125322228.png)
+
 ```java
     private void initImage() {
         //关闭布局管理器
@@ -8287,7 +8289,135 @@ public boolean isWin() {
 
 这里和教程不太一样，由于我的移动图片这一步额外整合成了一个方法，所以在这个方法了设置步数自增就行
 
-## 重新开始
+## 重新开始、关闭游戏、关于我们
 
-注意全局变量
+使用ActionListener监听，用其对应的`actionPerformed()`方法，在其中设置if判断分别实现以上三种功能
+
+在这里要注意使用if条件，其条件中检测的是发出事件的事件源，
+
+所以，要把各个事件源设置成全局变量
+
+也就是把各个菜单项移动到全局变量的位置
+
+![image-20261210104416028](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261210104416028.png)
+
+![image-20261210104242259](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261210104242259.png)
+
+### 重新开始功能
+
+注意步数清零
+
+### 重新登录功能
+
+这里做初步的编写
+
+先关闭当前游戏界面
+
+再创建登录界面
+
+```java
+ else if (source == reLoginItem) {
+            System.out.println("重新登录");
+            //关闭当前游戏界面
+            this.setVisible(false);
+            new LoginJFrame();
+ }
+```
+
+
+
+### 关于我们功能
+
+显示一个弹窗，在弹窗中显示对应的公众号图片，
+
+在未关闭公众号窗口的情况下，无法进行别的操作
+
+```java
+else if (source == aboutItem) {
+            System.out.println("公众号");
+
+            //创建弹窗对象
+            JDialog jDialog = new JDialog();
+            //创建关于图片标签
+            JLabel aboutLabel = new JLabel(new ImageIcon("day16-code\\image\\about.png"));
+            aboutLabel.setBounds(0, 0, 258, 258);
+            //将关于图片标签添加到弹窗中
+            jDialog.getContentPane().add(aboutLabel);
+            //设置弹窗的大小
+            jDialog.setSize(344, 344);
+            jDialog.setAlwaysOnTop(true);
+            jDialog.setLocationRelativeTo(null);
+            //弹窗不关闭，无法操作其他界面
+            jDialog.setModal(true);
+            jDialog.setVisible(true);
+        }
+```
+
+`JDialog`是一个对话框窗口类，一般用来创建提示框、设置框、关于我们等弹窗
+
+可以理解为一个小型的窗口，和`JFrame`类似，它也有自己的内容面板部分
+
+所以这里相当于创建了图片标签，把图片标签添加到`jDialog`中，设置其的大小
+
+#### `setLocationRelativeTo()`
+
+![image-20261210110417907](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261210110417907.png)
+
+#### `setModal(true)`
+
+这个设置上，如果不关闭这个弹窗则无法操作
+
+## 作业
+
+首先关于菜单的嵌套
+
+nextInt的范围
+
+输入框讲解
+
+验证码生成
+
+```java
+login.setIcon(new ImageIcon("day16-code\\image\\login\\登录按钮.png"));
+login.setPressedIcon(new ImageIcon("day16-code\\image\\login\\登录按下.png"));
+```
+
+密码校验有效，正则表达式
+
+保留原来的游戏窗口
+
+窗口销毁了什么，只是底层的窗口资源，而非整个登录界面窗口
+
+```java
+JPasswordField
+```
+
+更新验证码实时刷新但是图片需要再次渲染
+
+以及拼图渲染的改进
+
+## 游戏打包成.eve
+
+### 打包前的考虑因素
+
+1. 要包含图形化界面
+2. 要包含代码
+3. 要包含游戏使用到的图片
+4. JDK也要打包
+
+### 打包核心步骤
+
+1. 把所有的代码打包成压缩包，称为.jar
+2. 把jar包转为exe安装包
+3. 把第二步的exe安装包、图片和JDK整合在一起再次打包
+
+
+
+关于相对路径的问题，以及工作目录的修改
+
+# Day18-常用API
+
+![image-20261210210640593](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261210210640593.png)
+
+## Math
 
