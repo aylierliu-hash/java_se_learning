@@ -52,6 +52,7 @@ public class LoginJFrame extends JFrame implements MouseListener {
         //2.添加用户名输入框
 
         username.setBounds(195, 134, 200, 30);
+//        username.setText("请输入用户名");
         this.getContentPane().add(username);
 
         //3.添加密码文字
@@ -61,6 +62,7 @@ public class LoginJFrame extends JFrame implements MouseListener {
 
         //4.密码输入框
         password.setBounds(195, 195, 200, 30);
+//        password.setText("请输入密码");
         this.getContentPane().add(password);
 
         //验证码文字

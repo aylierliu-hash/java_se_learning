@@ -1,4 +1,4 @@
-[toc]
+![image-20261212100747635](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212100747635.png)
 
 ![学习路线参考](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260527131324086.png)
 
@@ -2563,7 +2563,7 @@ public class Test1 {
 
 所以，上面使用的`[0-9]+`表示的就是有0到9的字符组成、且每个字符至少出现一次的情况，即必须是数字组成
 
-
+[正则表达式详解](#正则表达式详解)
 
 #### ＿φ(．．*)2：关于输入语句
 
@@ -7380,7 +7380,7 @@ JVM可以被程序主动控制关闭，也可以自动退出
 
 ![构成菜单的类](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261204171559122.png)
 
-一个页面只能有一个菜单栏，可以有多个菜单，一个菜单里可以有多个菜单项（或称为*条目*）
+一个页面只能有一个菜单栏，可以有多个菜单，一个菜单里可以有多个菜单项（或称为*条目*），同时菜单内也可以嵌套菜单
 
 菜单栏、菜单、菜单项都是类，需要先创建对象再调用
 
@@ -8369,32 +8369,284 @@ else if (source == aboutItem) {
 
 ## 作业
 
-首先关于菜单的嵌套
+### 关于菜单的嵌套
 
-nextInt的范围
+对于菜单而言
 
-输入框讲解
+一个页面一个菜单栏
 
-验证码生成
+一个菜单栏可以多个菜单
+
+一个菜单中还可以多个菜单或者菜单项
+
+菜单项是最底层的
+
+![image-20261212091857514](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212091857514.png)
+
+![image-20261212092346781](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212092346781.png)
+
+### 关于整型随机数的生成
+
+之前学习的一般是创建random实例对象
+
+```java
+Random r = new Random();
+int num = r.nextInt(100);
+```
+
+左开右闭，默认从0开始
+
+对于`[min, max]`，通用公式为：
+
+```java
+int num = r.nextInt(max - min + 1) + min;
+```
+
+------
+
+现在来讲讲不用创建对象的方式，适用于偶尔需要一个随机数的情况
+
+```java
+double num = Math.random();
+```
+
+返回一个`double`类型的数，取值范围为`[0.0, 1.0)`
+
+对此进行一些修改，就能获取所需范围的整数
+
+```java
+int num = (int)(Math.random() * 100);
+```
+
+这样就是`0~99`
+
+#### 随机种子Random Seed
+
+大部分的计算机语言都很难产生真正的随机数，一般都是使用**伪随机数生成算法**（Pseudo-Random Number Generator，PRNG）的机制
+
+简单来说就是套计算方案，一套函数，传入一个数，生成一个数，再根据新生成的数产生下一个数，由此生成一系列看起来随机的数字
+
+这时，如果传入的数和使用的算法一样，则产生的随机数列也是一样的
+
+我们称这个传入的数为**随机种子**
+
+![](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212100747635.png)
+
+------
+
+很多游戏，尤其是沙盒、生存、Roguelike 游戏，都有随机生成世界的机制。
+
+![image-20261212100926326](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212100926326.png)
+
+所以对于玩家而言，可以通过分享种子分享世界配置
+
+那么，在玩家不自行传入种子的时候，游戏按照什么种子初始化世界呢？
+
+进一步，回到我们的`random()`，在我们没有手动传入种子的时候，Java该怎么选择种子呢？通过随机种子初始化机制
+
+#### 随机种子初始化机制
+
+对于Java而言，`random`的无参构造会调用随机种子初始化机制，这涉及两个因素
+
+![image-20261212102143708](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212102143708.png)
+
+- 时间信息：例如系统当前时间
+- 内部种子生成器
+
+时间信息获取的是当前时间距离1970/1/1的毫秒数
+
+不过如果只用这个时间信息，如果有两个对象恰好在同一时间创建，那就会获得相同的种子
+
+所以这里Java还会使用一个静态的种子生成器，负责分配种子
+
+#### *真正的随机数该怎么产生呢？
+
+> 主要是来源随机
+
+例如：
+
+- 电子元件的热噪声。
+- 某些物理过程中的量子随机性。
+- 操作系统收集的各种环境事件。
+
+这类随机性可以作为真正随机数的来源。
+
+在计算机领域，通常将它们称为**真随机数生成器（TRNG）**，而不是普通的伪随机数生成器。
+
+#### 密码学安全伪随机数生成器（CSPRNG）
+
+> 不过呢，按照工科的尿性：够用就好
+
+虽然这仍然是伪随机的，但是经过专门设计，能够抵抗预测和推断，适合密码、密钥、令牌等安全场景。
+
+例如：
+
+Java 中可以使用：
+
+```java
+SecureRandom random = new SecureRandom();
+int num = random.nextInt(100);
+```
+
+![image-20261212155057556](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212155057556.png)
+
+### `JTextField`输入框讲解
+
+```java
+setText();  // 设置内容
+getText();  // 获取内容
+setEditable(); // 设置是否允许编辑
+
+setBounds();
+```
+
+#### `setText()`
+
+设置默认文本，不过呢这个在文本光标点击输入的时候不会直接消失，需要手动删除
+
+至于那种高级玩意儿呢？叫**占位文本（Placeholder / Hint Text）**，HTML中的
+
+不过`JTextFeild`没有提供类似的属性，不过可以通过事件监听器实现
+
+> 太麻烦了而且又有缺陷
+
+#### `getText()`
+
+就是获取调用时文本框中的内容
+
+```java
+    public boolean checkCode() {
+        System.out.println("验证码");
+        String codeText = code.getText();
+        if(!codeText.equals(codeStr)) {
+            System.out.println("验证码错误");
+            return false;
+        }
+        return true;
+    }
+```
+
+#### `setEditable()`
+
+设置其能否编辑
+
+### 验证码生成
+
+可以复习一下之前的作业，[生成验证码](#生成验证码)
+
+### 按钮背景颜色改变方法
+
+![按钮按下效果图](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212172850045.png)
+
+#### `setIcon()`
+
+是`JButton`这个类的一个方法，用来设置其图标
+
+> 这里补充一下按钮类的使用，简单看一下即可
+
+```java
+	    JButton login = new JButton();
+	    login.addMouseListener(this);
+        login.setBounds(123, 310, 128, 47);
+        login.setIcon(new ImageIcon("image\\login\\登录按钮.png"));
+        //去除按钮的默认边框
+        login.setBorderPainted(false);
+        //去除按钮的默认背景
+        login.setContentAreaFilled(false);
+        this.getContentPane().add(login);
+```
+
+#### 按钮点击动画专用方法
+
+不过呢，对于按钮有专用方法，可以这样设置，就不需要我们手动添加监听器了
 
 ```java
 login.setIcon(new ImageIcon("day16-code\\image\\login\\登录按钮.png"));
 login.setPressedIcon(new ImageIcon("day16-code\\image\\login\\登录按下.png"));
 ```
 
-密码校验有效，正则表达式
+### 密码校验有效，正则表达式
 
-保留原来的游戏窗口
+这里我们就用最常见的密码规则
+
+- 长度：8～16 位
+- 至少一个大写字母
+- 至少一个小写字母
+- 至少一个数字
+- 至少一个特殊字符
+- 不允许空格
+
+如果不用正则表达式呢？就是一堆if条件分支
+
+```java
+public boolean checkPassword(String password) {
+    // 检查长度
+    if (password.length() < 8 || password.length() > 16) {
+        return false;
+    }
+
+    // 定义四个标记，记录是否出现过对应字符
+    boolean hasUpper = false;
+    boolean hasLower = false;
+    boolean hasDigit = false;
+    boolean hasSpecial = false;
+
+    // 遍历密码中的每一个字符
+    for (int i = 0; i < password.length(); i++) {
+        char ch = password.charAt(i);
+
+        if (ch >= 'A' && ch <= 'Z') {
+            hasUpper = true;
+        } else if (ch >= 'a' && ch <= 'z') {
+            hasLower = true;
+        } else if (ch >= '0' && ch <= '9') {
+            hasDigit = true;
+        } else if (ch == ' ') {
+            return false;
+        } else {
+            hasSpecial = true;
+        }
+    }
+
+    // 检查四种字符是否都出现过
+    return hasUpper && hasLower && hasDigit && hasSpecial;
+}
+```
+
+#### 正则表达式详解
+
+如果使用正则表达式，就简单多了
+
+```java
+    public boolean verifyPassword() {
+        String passwordText = password.getText();
+        String regex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^a-zA-Z\\d\\s])\\S{8,16}$";
+        return passwordText.matches(regex);
+
+    }
+```
+
+这次我们以例中的式子为例，详细讲讲正则表达式
+
+[正则表达式](./regex.md)
+
+### 保留原来的游戏窗口
 
 窗口销毁了什么，只是底层的窗口资源，而非整个登录界面窗口
+
+### 密码输入框改进
 
 ```java
 JPasswordField
 ```
 
-更新验证码实时刷新但是图片需要再次渲染
+
+
+更新验证码实时刷新`但是图片需要再`次渲染
 
 以及拼图渲染的改进
+
+3
 
 ## 游戏打包成.eve
 
@@ -8413,7 +8665,7 @@ JPasswordField
 
 
 
-关于相对路径的问题，以及工作目录的修改
+关于`相对路径`的`问题`，以及工作目录的修改
 
 # Day18-常用API
 
