@@ -1,5 +1,3 @@
-![image-20261212100747635](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261212100747635.png)
-
 ![学习路线参考](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260527131324086.png)
 
 ![课程目录](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20260527131427455.png)

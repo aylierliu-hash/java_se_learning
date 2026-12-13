@@ -1,4 +1,4 @@
-package com.itheima;
+package com.itheima.randomDemo;
 
 import java.security.SecureRandom;
 import java.util.Random;
