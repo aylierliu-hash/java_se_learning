@@ -1,8 +1,6 @@
 package com.itheima.actionListenerDemo;
 
 import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 /*
 通过匿名内部类的方式实现ActionListener接口，点击按钮，控制台输出内容
  */

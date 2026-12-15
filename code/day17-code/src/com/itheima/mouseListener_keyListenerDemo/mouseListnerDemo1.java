@@ -1,7 +1,5 @@
 package com.itheima.mouseListener_keyListenerDemo;
 
-import jdk.swing.interop.SwingInterOpUtils;
-
 import javax.swing.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;

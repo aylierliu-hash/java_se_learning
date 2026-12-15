@@ -7,6 +7,6 @@ public class RegexDemo3 {
     static void main(String[] args) {
         String str = "helloworld";
         boolean result = str.matches("[a-z]+");
-        System.out.println(result);
+        System.out.println(result);//true
     }
 }

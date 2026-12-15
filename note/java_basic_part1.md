@@ -8630,7 +8630,36 @@ public boolean checkPassword(String password) {
 
 ### 保留原来的游戏窗口
 
-窗口销毁了什么，只是底层的窗口资源，而非整个登录界面窗口
+原来的游戏窗口作为登录界面的全局变量
+
+![原来的游戏窗口作为登录界面的全局变量](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261215103459024.png)
+
+在构造登录窗口的时候传入
+
+![image-20261215103727909](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261215103727909.png)
+
+在登录中判断，是否有原先的游戏界面，有则调出，无则创建
+
+```java
+    public void login() {
+        if(checkUser() && checkCode()) {
+            System.out.println("登录成功");
+            this.dispose();
+
+            if(gameJFrame == null)
+                new GameJFrame();
+            else
+                gameJFrame.setVisible(true);
+
+            return;
+        }
+        showJDialog("登录失败");
+    }
+```
+
+注意，这里的`this.dispose();`窗口只销毁了底层的窗口资源，而非整个登录界面窗口
+
+所以在该销毁代码后还能调用该对象的全局变量也就是用于存储原先游戏页面的全局变量
 
 ### 密码输入框改进
 
@@ -8638,13 +8667,17 @@ public boolean checkPassword(String password) {
 JPasswordField
 ```
 
+### 渲染
 
+更新验证码实时刷新但是图片需要再次渲染
 
-更新验证码实时刷新`但是图片需要再`次渲染
+其实没有差别，都是先改变标签所包含的内容，再显示标签
 
-以及拼图渲染的改进
+以及拼图渲染的改进：可以保留原来的JLabel，只修改其图片
 
-3
+```java
+label.setIcon(new ImageIcon(path + newPicNum + ".jpg"));
+```
 
 ## 游戏打包成.eve
 
@@ -8660,6 +8693,12 @@ JPasswordField
 1. 把所有的代码打包成压缩包，称为.jar
 2. 把jar包转为exe安装包
 3. 把第二步的exe安装包、图片和JDK整合在一起再次打包
+
+![打包游戏](https://cdn.jsdelivr.net/gh/aylierliu-hash/drawio_diagrams_hosting/diagrams/Java文件打包流程.png)
+
+### 补充1：关于`jar`包
+
+
 
 
 

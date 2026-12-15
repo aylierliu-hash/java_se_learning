@@ -178,7 +178,7 @@ abc$
 helloabc
 ```
 
-## 注意
+## 注意1
 
 如果是
 
@@ -189,6 +189,35 @@ helloabc
 就表示整个字符串必须恰好是 `abc`。
 
 > 相当于首尾都掐住了
+
+## 注意2
+
+如果没有起点和终点的标记，对于Java中的一些代码，可能会反复匹配
+
+不过呢，对于`matches()`，它自带首尾符号`^$`
+
+```java
+package com.itheima.regexDemo;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class RegexDemo8 {
+    static void main(String[] args) {
+        String str = "abc123def";
+
+        System.out.println(str.matches("\\d"));//false
+        System.out.println(str.matches("^\\d$"));//false
+
+        Pattern pattern = Pattern.compile("\\d");
+        Matcher matcher = pattern.matcher(str);
+        System.out.println(matcher.find());//true
+    }
+}
+
+```
+
+
 
 # 分组`()`
 
@@ -278,9 +307,9 @@ public class RegexDemo2 {
 
 这里通过`matcher`对象的成员变量`groups`，获取捕获对象
 
-`group(0)`：源字符串
+`group(0)`：获取最近一次匹配成功的完整匹配内容
 
-`group(n)`：其捕获组所捕获的最后一个符合条件的字符串，其顺序按照捕获组顺序排
+`group(n)`：`第n个捕获组`所捕获的最后一个符合条件的字符串，其顺序按照捕获组顺序排
 
 > 这里的代码没看懂没关系，接下来就讲
 
@@ -292,9 +321,313 @@ Java中有两种使用正则表达式的方法
 
 ### 方法一：创建`pattern`对象
 
-比较教科书规范的使用方法
+> 比较教科书规范的使用方法
+
+`Pattern`是Java中专门用来表示正则表达式的类，在`java.util.regex.Pattern`中
+
+该类有一个静态方法`compile()`，接收一个正则表达式的字符串编译成一个`Pattern`对象
+
+```java
+Pattern pattern = Pattern.compile("([a-z])+");
+```
+
+`Matcher`负责使用`Pattern`提供的规则，对指定字符串进行匹配操作，在`java.util.regex.Matcher`，
+
+更具体一点，它保存了被检测字符和对应规则，至于想要使用什么匹配方式，获取什么结果，可以通过其对象来获取，
+
+最经典的，`pattern`对象使用`matcher()`方法，`matcher`对象返回当前被检测字符串是否符合对应规则
+
+![使用matches()方法检测是否匹配](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261214153437501.png)
+
+#### `Matcher`详解
+
+不过呢，对于这个`matcher`还有很多不同的方法
+
+##### 匹配方法：返回`boolean`
+
+| 方法          | 作用                       | 匹配要求                     |
+| ------------- | -------------------------- | ---------------------------- |
+| `find()`      | 寻找下一段符合条件的内容   | 可以在字符串中间查找         |
+| `matches()`   | 检查整个字符串是否符合规则 | 必须完全匹配                 |
+| `lookingAt()` | 检查字符串开头是否符合规则 | 必须从开头匹配，不要求到结尾 |
+
+##### 获取匹配结果的方法：要求至少成功执行一次匹配操作才可以使用
+
+> 否则抛异常
+
+| 方法           | 作用                               |
+| -------------- | ---------------------------------- |
+| `group()`      | 获取整个匹配结果，部分匹配即可     |
+| `group(0)`     | 获取整个匹配结果，等价于 `group()` |
+| `group(n)`     | 获取第 n 个捕获组，超出范围抛异常  |
+| `groupCount()` | 获取捕获组的数量                   |
+
+捕获组会去反复匹配，通常只保留最后一次捕获的内容
+
+```java
+package com.itheima.regexDemo;
+
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class RegexDemo2 {
+    static void main(String[] args) {
+        Pattern pattern = Pattern.compile("([a-z])+(\\d)+");
+        Matcher matcher = pattern.matcher("abc123def456ghi789*****");
+
+        while (matcher.find()) {
+            System.out.println("整体：" + matcher.group(0));
+            System.out.println("字母组：" + matcher.group(1));
+            System.out.println("数字组：" + matcher.group(2));
+        }
+    }
+}
+```
+
+```java
+D:\Java\jdk-25.0.1\bin\java.exe "-javaagent:D:\idea\IntelliJ IDEA 2026.2.1\lib\idea_rt.jar=64104" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath D:\java_course\java_se_learning\code\out\production\day18-code com.itheima.regexDemo.RegexDemo2
+整体：abc123
+字母组：c
+数字组：3
+整体：def456
+字母组：f
+数字组：6
+整体：ghi789
+字母组：i
+数字组：9
+```
+
+比如这里，可以看到指针的移动，捕获组为`([a-z])`和`(\\d)`
+
+第一次循环匹配上了`abc123`，由于捕获组这里是单个字符捕获，而且又是重复捕获，所以分别获取了c和3
+
+捕获组也可以是多个字符，看下方对比，我们将第一个捕获组指定长度为2
+
+```java
+Pattern pattern = Pattern.compile("([a-z]{2})+(\\d)+");
+```
+
+```java
+D:\Java\jdk-25.0.1\bin\java.exe "-javaagent:D:\idea\IntelliJ IDEA 2026.2.1\lib\idea_rt.jar=55688" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath D:\java_course\java_se_learning\code\out\production\day18-code com.itheima.regexDemo.RegexDemo2
+整体：bc123
+字母组：bc
+数字组：3
+整体：ef456
+字母组：ef
+数字组：6
+整体：hi789
+字母组：hi
+数字组：9
+```
+
+于是结果就发生了改变
+
+##### 获取匹配位置的方法
+
+| 方法       | 作用                                        |
+| ---------- | ------------------------------------------- |
+| `start()`  | 获取整个匹配结果的起始索引                  |
+| `end()`    | 获取整个匹配结果的结束索引（不包含该位置）  |
+| `start(n)` | 获取第 n 个捕获组的起始索引                 |
+| `end(n)`   | 获取第 n 个捕获组的结束索引（不包含该位置） |
+
+```java
+Pattern pattern = Pattern.compile("([a-z]+)(\\d+)");
+Matcher matcher = pattern.matcher("abc123");
+
+if (matcher.find()) {
+    System.out.println(matcher.start()); // 0
+    System.out.println(matcher.end());   // 6
+
+    System.out.println(matcher.start(1)); // 0
+    System.out.println(matcher.end(1));   // 3
+
+    System.out.println(matcher.start(2)); // 3
+    System.out.println(matcher.end(2));   // 6
+}
+```
+
+![image-20261214210048727](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261214210048727.png)
+
+##### 重置matcher状态的方法
+
+| 方法            | 作用                                           |
+| --------------- | ---------------------------------------------- |
+| `reset()`       | 重置匹配状态和搜索位置，重新从输入区域开头开始 |
+| `reset(String)` | 更换待匹配字符串，并重置匹配状态               |
+
+非常重要，毕竟find()会改变匹配位置
+
+##### 总结
+
+了解图及代码内容即可
+
+![regex举例.drawio](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/regex%E4%B8%BE%E4%BE%8B.drawio.png)
+
+```java
+package com.itheima.regexDemo;
+
+import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class RegexDemo6 {
+    static void main(String[] args) {
+        Pattern pattern = Pattern.compile("(\\d+)");
+        Matcher matcherLetterNumber = pattern.matcher("abc123def");
+        Matcher matcherNumberLetter = pattern.matcher("123abc456");
+        Matcher matcherPureLetter = pattern.matcher("abc");
+        Matcher matcherPureNumber = pattern.matcher("123");
+
+        ArrayList<Matcher> list = new ArrayList<>();
+        list.add(matcherLetterNumber);
+        list.add(matcherNumberLetter);
+        list.add(matcherPureLetter);
+        list.add(matcherPureNumber);
+
+        ArrayList<String> nameList = new ArrayList<>();
+        nameList.add("abc123abc");
+        nameList.add("123abc123");
+        nameList.add("abc");
+        nameList.add("123");
 
 
+        for (Matcher matcher : list) {
+            System.out.println("====== " + nameList.get(list.indexOf(matcher)) + " ======");
+
+            System.out.println("====== find ======");
+            System.out.println(matcher.find());
+            System.out.println(matcher.find());
+            System.out.println(matcher.find());
+
+            matcher.reset();
+
+            System.out.println("====== matches ======");
+            System.out.println(matcher.matches());
+
+            matcher.reset();
+
+            System.out.println("====== lookingAt ======");
+            System.out.println(matcher.lookingAt());
+        }
+
+        System.out.println("+++++++++++++++++++++++++++++++++");
+
+
+        for (Matcher matcher : list){
+            matcher.reset();
+            if(matcher.find()){
+                matcher.reset();
+                while (matcher.find()) {
+                    System.out.println("====== " + nameList.get(list.indexOf(matcher)) + " ======");
+                    System.out.println("====== group ======");
+                    System.out.println(matcher.group(0));
+                    System.out.println(matcher.group(1));
+
+                    System.out.println("====== start & end ======");
+                    System.out.println(matcher.start());
+                    System.out.println(matcher.end());
+                    
+                }
+            }
+        }
+
+    }
+}
+
+```
+
+```java
+D:\Java\jdk-25.0.1\bin\java.exe "-javaagent:D:\idea\IntelliJ IDEA 2026.2.1\lib\idea_rt.jar=49735" -Dfile.encoding=UTF-8 -Dsun.stdout.encoding=UTF-8 -Dsun.stderr.encoding=UTF-8 -classpath D:\java_course\java_se_learning\code\out\production\day18-code com.itheima.regexDemo.RegexDemo6
+====== abc123abc ======
+====== find ======
+true
+false
+false
+====== matches ======
+false
+====== lookingAt ======
+false
+====== 123abc123 ======
+====== find ======
+true
+true
+false
+====== matches ======
+false
+====== lookingAt ======
+true
+====== abc ======
+====== find ======
+false
+false
+false
+====== matches ======
+false
+====== lookingAt ======
+false
+====== 123 ======
+====== find ======
+true
+false
+false
+====== matches ======
+true
+====== lookingAt ======
+true
++++++++++++++++++++++++++++++++++
+====== abc123abc ======
+====== group ======
+123
+123
+====== start & end ======
+3
+6
+====== 123abc123 ======
+====== group ======
+123
+123
+====== start & end ======
+0
+3
+====== 123abc123 ======
+====== group ======
+456
+456
+====== start & end ======
+6
+9
+====== 123 ======
+====== group ======
+123
+123
+====== start & end ======
+0
+3
+
+进程已结束，退出代码为 0
+
+```
+
+### 方法二：通过`String`调用
+
+如果我们只是偶尔希望判断以下某个字符串是否符合，可以直接使用`String`的`matches()`方法
+
+```java
+public class RegexDemo3 {
+    static void main(String[] args) {
+        String str = "helloworld";
+        boolean result = str.matches("[a-z]+");
+        System.out.println(result);//true
+    }
+}
+```
+
+底层还是创建`Pattern和Matcher对象`，不过Java自行做完了
+
+![image-20261214211129030](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261214211129030.png)
+
+`String`每调用一次就会创建一次对象，所以如果是大量比较还是建议使用方法一
 
 ## 分组可以嵌套
 
@@ -386,6 +719,78 @@ Java中有两种使用正则表达式的方法
 这就是检查这个字符串中至少一个小写英语字母，至少一个数字
 
 这就满足了这章开头想实现的效果
+
+## 注意区分
+
+注意区分正向断言和普通的捕获组以及非捕获组
+
+| 表达式    | 作用                               |
+| --------- | ---------------------------------- |
+| `(abc)`   | 真正匹配并捕获 `abc`               |
+| `(?:abc)` | 真正匹配 `abc`，但不捕获           |
+| `(?=abc)` | 只检查后面是否是 `abc`，不消耗字符 |
+
+## 负向先行断言
+
+基本是就是加了个非
+
+**检查后面的内容是否不满足指定条件。**
+
+`(?!abc)`表示当前位置后面不能是 `abc`。
+
+# 特殊字符和转义
+
+转义，转换意思，**让某些字符获得特殊含义，或者让我们能够表示一些不方便直接书写的字符。**
+
+在正则表达式中，有自己的转义规则，即预定义字符类，例如`\d`。实际上就是一个字母`d`，而`\`代表这个`d`不是普通的字符串`d`，而是需要特殊翻译的，也就是数字字符
+
+在Java中，也有自己的转义规则，比如`\n`。表示不是一个普通的字母`n`，是需要翻译的，也就是换行符
+
+那么，如果在Java中直接写`\d`，那么Java使用自己的转义规则，就无法正确理解这个正则表达式。Java会以为其中的`\`是表示接下来的字符需要转义，于是只能获取`d`。所以我们需要给`\`加上一个**`\`用来保留我们的`\`**
+
+![image-20261215100759777](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261215100759777.png)
+
+![image-20261215101009615](https://cdn.jsdelivr.net/gh/aylierliu-hash/image_hosting/images/image-20261215101009615.png)
+
+# 拆解例子
+
+```java
+String regex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^a-zA-Z\\d\\s])\\S{8,16}$";
+```
+
+去掉Java转义的部分
+
+```java
+^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d\s])\S{8,16}$
+```
+
+## 第一部分
+
+`^`表示从开头匹配
+
+## 第二部分
+
+一堆正向先行断言
+
+`(?=.*[a-z])(?=.*[A-Z])(?=.*\d)`
+
+表示只少一个小写字母、一个大写字母和一个数字
+
+`(?=.*[^a-zA-Z\d\s])`
+
+表示匹配一个字符，其非字母或数字或空白字符
+
+## 第三部分
+
+`\S{8,16}$`
+
+`\S`表示一个非空白的字符。`{8, 16}`连续匹配8-16次，`$`并结束（后面不能再有别的东西了，匹配完这个部分就到结尾了）
+
+这个部分不是先行断言，所以是消耗字符的匹配，
+
+也就是说，以上要求实际上就是说“**整个字符串由 8～16 个非空白字符组成，并且在字符串结尾结束**”
+
+
 
 
 
