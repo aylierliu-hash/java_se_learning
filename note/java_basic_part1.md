@@ -8698,7 +8698,37 @@ label.setIcon(new ImageIcon(path + newPicNum + ".jpg"));
 
 ### 补充1：关于`jar`包
 
+JAR是Java Archive的缩写，**JAR 就是一个专门用于存放 Java 程序及相关文件的压缩归档包。**
 
+一个压缩文件，里面可以放：
+
+- Java 编译后生成的 `.class` 文件。
+
+- 图片、配置文件等资源。
+
+- 程序运行所需的其他文件。
+
+- 描述程序信息的清单文件 `MANIFEST.MF`。
+
+  > 这个文件描述该jar包的信息
+  >
+  > 例如该jar包的用于启动的main()方法（如果有）在哪里
+  >
+  > 以及清单文件的格式版本
+
+![image-20261216094507651](C:\Users\Aylier\AppData\Roaming\Typora\typora-user-images\image-20261216094507651.png)
+
+实际上，JAR 是 ZIP 格式的归档文件，因此可以使用 WinRAR、7-Zip 等软件打开查看。
+
+![java文件到jar包](https://cdn.jsdelivr.net/gh/aylierliu-hash/drawio_diagrams_hosting/diagrams/java2jar.png)
+
+### 补充2：在类中调用别的类或方法
+
+[java_import.md](./java_import.md)
+
+暂时搁置，偏离主线太久了
+
+https://chatgpt.com/g/g-p-6b21e85ee2a48191a996d33920613950-javaji-chu-xue-xi/c/6b22340e-e49c-83ec-8d4d-80596019b45b
 
 
 
@@ -8710,3 +8740,4 @@ label.setIcon(new ImageIcon(path + newPicNum + ".jpg"));
 
 ## Math
 
+使用了`final`表示
